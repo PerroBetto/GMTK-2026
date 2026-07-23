@@ -1,13 +1,15 @@
 extends CharacterBody2D
 
+@onready var sprite: AnimatedSprite2D = $player_anim_sprite
+
 # variables
 @export var health: int = 10
 
 # movement variables
 @export var speed: int = 1000  # how fast player gains momentum
-@export var clamp_speed: int = 200  # also considered maximum speed
+@export var clamp_speed: int = 150  # also considered maximum speed
 @export var jump_height: int = 400
-@export var friction: float = .25
+@export var friction: float = .30
 
 # movement states
 var sprinting: float = 1  # speed increase if sprinting
@@ -21,6 +23,7 @@ var jumping: bool = false  # detects when the player is actively jumping
 func _ready():
 	# initialize variables
 	sprinting = 1
+	sprite.flip_h = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -31,6 +34,9 @@ func _physics_process(delta: float):
 # -- getters --
 func get_health():
 	return health
+
+func get_jumping():
+	return jumping
 
 
 func _player_move(delta: float):
@@ -48,6 +54,12 @@ func _player_move(delta: float):
 	# obtain input vector
 	var input_vector: Vector2 = Input.get_vector("control_left", "control_right", "player_jump", "control_up")
 
+	# change horizontal flip
+	if input_vector.x > 0:
+		sprite.flip_h = false
+	elif input_vector.x < 0:
+		sprite.flip_h = true
+
 	# handle horizontal movement
 	var x_vel_sign: float = sign(velocity.x)  # velocity sign for x
 
@@ -63,7 +75,7 @@ func _player_move(delta: float):
 	# check if not actively moving
 	if (not input_vector.x and velocity.x != 0):
 		velocity.x -= (abs(self.velocity.x) * friction) * x_vel_sign
-		if abs(velocity.x) < 10:
+		if abs(velocity.x) < 20:
 			velocity.x = 0
 
 	# vertical movement
@@ -73,6 +85,8 @@ func _player_move(delta: float):
 		jumping = true
 	if (Input.is_action_just_released("player_jump") and jumping):
 		self.velocity.y = self.velocity.y * .5
+		jumping = false
+	if (jumping and self.velocity.y >= 0):
 		jumping = false
 
 	# update coyote time

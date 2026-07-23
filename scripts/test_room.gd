@@ -30,7 +30,8 @@ func debug_handle():
 	# set debug player values
 	var player_debug: String = "Player:
 	    velocity=" + str(player.velocity) + "
-	    health=" + str(player.call("get_health"))
+	    health=" + str(player.call("get_health")) + "
+	    jumping=" + str(player.call("get_jumping"))
 
 	# compile debug
 	debug.text += player_debug

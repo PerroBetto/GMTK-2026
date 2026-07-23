@@ -49,17 +49,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f62if"]
-size = Vector2(14, 32)
+size = Vector2(14, 30)
 
 [node name="player_body" type="CharacterBody2D" unique_id=1811371285]
 editor_description = "Player of the game."
 collision_mask = 2
 script = ExtResource("1_qek5x")
-max_jumping = 30
 
 [node name="player_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=917298132]
 sprite_frames = SubResource("SpriteFrames_pp2t7")
 animation = &"idle"
 
 [node name="player_collision_shape" type="CollisionShape2D" parent="." unique_id=2141940819]
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_f62if")
