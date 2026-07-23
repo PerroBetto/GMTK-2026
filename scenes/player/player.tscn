@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dmcf7wwvtofki"]
+
+[ext_resource type="Texture2D" uid="uid://cdp244etftcnh" path="res://assets/graphics/player/Idle.png" id="1_0owmy"]
+[ext_resource type="Script" uid="uid://xqgtauiuhmp1" path="res://scripts/player/player.gd" id="1_qek5x"]
+[ext_resource type="Texture2D" uid="uid://ec0nlnftbltl" path="res://assets/graphics/player/jump1.png" id="2_qek5x"]
+[ext_resource type="Texture2D" uid="uid://chpbppkm5nal2" path="res://assets/graphics/player/jump3.png" id="3_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://cd7xgtuvbhydg" path="res://assets/graphics/player/run1.png" id="4_h17s1"]
+[ext_resource type="Texture2D" uid="uid://bxvs87klj85nn" path="res://assets/graphics/player/run2.png" id="5_je7p5"]
+[ext_resource type="Texture2D" uid="uid://cgk4frsljbus5" path="res://assets/graphics/player/run3.png" id="6_fm80t"]
+[ext_resource type="Texture2D" uid="uid://b3xmy476mpoek" path="res://assets/graphics/player/run4.png" id="7_gx1jg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pp2t7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_0owmy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qek5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5gtgg")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_h17s1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_je7p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_fm80t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_gx1jg")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f62if"]
+size = Vector2(14, 32)
+
+[node name="player_body" type="CharacterBody2D" unique_id=1811371285]
+editor_description = "Player of the game."
+collision_mask = 2
+script = ExtResource("1_qek5x")
+max_jumping = 30
+
+[node name="player_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=917298132]
+sprite_frames = SubResource("SpriteFrames_pp2t7")
+animation = &"idle"
+
+[node name="player_collision_shape" type="CollisionShape2D" parent="." unique_id=2141940819]
+shape = SubResource("RectangleShape2D_f62if")

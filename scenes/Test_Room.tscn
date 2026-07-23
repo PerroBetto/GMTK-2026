@@ -1,0 +1,16 @@
+[gd_scene format=4 uid="uid://d3x1i51dmkn8l"]
+
+[ext_resource type="Script" uid="uid://dsrjtkgn630vf" path="res://scripts/test_room.gd" id="1_gninp"]
+[ext_resource type="PackedScene" uid="uid://ccna2vn04mdk1" path="res://scenes/tiles/collide_tiles.tscn" id="1_tbee2"]
+[ext_resource type="PackedScene" uid="uid://dmcf7wwvtofki" path="res://scenes/player/player.tscn" id="2_80xwf"]
+
+[node name="test_room" type="Node2D" unique_id=671486503]
+script = ExtResource("1_gninp")
+
+[node name="player_body" parent="." unique_id=1811371285 instance=ExtResource("2_80xwf")]
+position = Vector2(544, 448)
+friction = 0.2
+max_coyote = 5.0
+
+[node name="collide_tiles" parent="." unique_id=1399503133 instance=ExtResource("1_tbee2")]
+tile_map_data = PackedByteArray("AAABABIAGgABAAAAAAACABIAGgABAAAAAAADABIAGgABAAAAAAAEABIAGgABAAAAAAAFABIAGgABAAAAAAAGABIAGgABAAAAAAAHABIAGgABAAAAAAAIABIAGgABAAAAAAAJABIAGgABAAAAAAAKABIAGgABAAAAAAALABIAGgABAAAAAAAMABIAGgABAAAAAAANABIAGgABAAAAAAAOABIAGgABAAAAAAAPABIAGgABAAAAAAAQABIAGgABAAAAAAARABIAGgABAAAAAAASABIAGgABAAAAAAATABIAGgABAAAAAAAUABIAGgABAAAAAAAVABIAGgABAAAAAAAWABIAGgABAAAAAAAXABIAGgABAAAAAAAYABIAGgAFAAEAAAAZABIAGgABAAEAAAAaABIAGgABAAEAAAAbABIAGgAEAAEAAAAcABIAGgABAAAAAAAdABIAGgABAAAAAAAeABIAGgABAAAAAAAfABIAGgABAAAAAAAgABIAGgABAAAAAAAhABIAGgABAAAAAAAYABEAGgAAAAAAAAAZABEAGgABAAAAAAAaABEAGgABAAAAAAAbABEAGgACAAAAAAA=")
