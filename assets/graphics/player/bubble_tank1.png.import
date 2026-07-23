@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chpbppkm5nal2"
-path="res://.godot/imported/jump3.png-fa09777757dbf6b8729ea91ddfd999da.ctex"
+uid="uid://uw71hd73isrd"
+path="res://.godot/imported/bubble_tank1.png-8a4a9cc24529d9854eeb3c74f9f59f14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/graphics/player/jump3.png"
-dest_files=["res://.godot/imported/jump3.png-fa09777757dbf6b8729ea91ddfd999da.ctex"]
+source_file="res://assets/graphics/player/bubble_tank1.png"
+dest_files=["res://.godot/imported/bubble_tank1.png-8a4a9cc24529d9854eeb3c74f9f59f14.ctex"]
 
 [params]
 

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $player_anim_sprite
+@onready var bubble: AnimatedSprite2D = $bubble_sprite
 
 # variables
 @export var health: int = 10
@@ -24,12 +25,14 @@ func _ready():
 	# initialize variables
 	sprinting = 1
 	sprite.flip_h = false
+	bubble.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float):
 	# move the player
 	_player_move(delta)
+	# sprite.animation = "idle"
 
 # -- getters --
 func get_health():
@@ -57,8 +60,10 @@ func _player_move(delta: float):
 	# change horizontal flip
 	if input_vector.x > 0:
 		sprite.flip_h = false
+		bubble.position = Vector2(-6, 2)
 	elif input_vector.x < 0:
 		sprite.flip_h = true
+		bubble.position = Vector2(6, 2)
 
 	# handle horizontal movement
 	var x_vel_sign: float = sign(velocity.x)  # velocity sign for x
@@ -78,8 +83,17 @@ func _player_move(delta: float):
 		if abs(velocity.x) < 20:
 			velocity.x = 0
 
+	if (velocity.x != 0):
+		sprite.animation = "run"
+		sprite.play("run", sprinting)
+	if (velocity.y != 0):
+		sprite.animation = "jump"
+
+	if (velocity.is_zero_approx()):
+		sprite.play("idle")
+
 	# vertical movement
-	if (Input.is_action_just_pressed("player_jump") and coyote_time > 0):
+	if (Input.is_action_pressed("player_jump") and coyote_time > 0):
 		self.velocity.y = -jump_height
 		coyote_time = 0
 		jumping = true
@@ -95,7 +109,7 @@ func _player_move(delta: float):
 	elif velocity.y == 0 and is_on_floor():
 		coyote_time = max_coyote
 
-	print("coyote_time: " + str(coyote_time) + "\njumping: " + str(jumping))
+	# print("coyote_time: " + str(coyote_time) + "\njumping: " + str(jumping))
 	
 	self.velocity.y += get_gravity().y * delta
 

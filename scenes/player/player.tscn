@@ -1,19 +1,41 @@
 [gd_scene format=3 uid="uid://dmcf7wwvtofki"]
 
-[ext_resource type="Texture2D" uid="uid://cdp244etftcnh" path="res://assets/graphics/player/Idle.png" id="1_0owmy"]
 [ext_resource type="Script" uid="uid://xqgtauiuhmp1" path="res://scripts/player/player.gd" id="1_qek5x"]
-[ext_resource type="Texture2D" uid="uid://ec0nlnftbltl" path="res://assets/graphics/player/jump1.png" id="2_qek5x"]
-[ext_resource type="Texture2D" uid="uid://chpbppkm5nal2" path="res://assets/graphics/player/jump3.png" id="3_5gtgg"]
-[ext_resource type="Texture2D" uid="uid://cd7xgtuvbhydg" path="res://assets/graphics/player/run1.png" id="4_h17s1"]
-[ext_resource type="Texture2D" uid="uid://bxvs87klj85nn" path="res://assets/graphics/player/run2.png" id="5_je7p5"]
-[ext_resource type="Texture2D" uid="uid://cgk4frsljbus5" path="res://assets/graphics/player/run3.png" id="6_fm80t"]
-[ext_resource type="Texture2D" uid="uid://b3xmy476mpoek" path="res://assets/graphics/player/run4.png" id="7_gx1jg"]
+[ext_resource type="Texture2D" uid="uid://dpe4bmpn7h88r" path="res://assets/graphics/player/player1.png" id="2_75vfm"]
+[ext_resource type="Texture2D" uid="uid://uw71hd73isrd" path="res://assets/graphics/player/bubble_tank1.png" id="2_h17s1"]
+[ext_resource type="Texture2D" uid="uid://cj87uqgq3xu7a" path="res://assets/graphics/player/player6.png" id="3_0owmy"]
+[ext_resource type="Texture2D" uid="uid://ddnporun3ncqy" path="res://assets/graphics/player/bubble_tank2.png" id="3_je7p5"]
+[ext_resource type="Texture2D" uid="uid://b4ucid2bh4dis" path="res://assets/graphics/player/bubble_tank3.png" id="4_fm80t"]
+[ext_resource type="Texture2D" uid="uid://bep6wnrqm24v8" path="res://assets/graphics/player/player2.png" id="4_qek5x"]
+[ext_resource type="Texture2D" uid="uid://bar61qipu7ygs" path="res://assets/graphics/player/player3.png" id="5_5gtgg"]
+[ext_resource type="Texture2D" uid="uid://cq4pdr2lhj0oi" path="res://assets/graphics/player/bubble_tank4.png" id="5_gx1jg"]
+[ext_resource type="Texture2D" uid="uid://dwq4tgu6sb86t" path="res://assets/graphics/player/player4.png" id="6_h17s1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gur51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_h17s1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_je7p5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fm80t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gx1jg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pp2t7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_0owmy")
+"texture": ExtResource("2_75vfm")
 }],
 "loop": 1,
 "name": &"idle",
@@ -21,10 +43,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_qek5x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_5gtgg")
+"texture": ExtResource("3_0owmy")
 }],
 "loop": 1,
 "name": &"jump",
@@ -32,16 +51,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_h17s1")
+"texture": ExtResource("4_qek5x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_je7p5")
+"texture": ExtResource("5_5gtgg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_fm80t")
+"texture": ExtResource("6_h17s1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_gx1jg")
+"texture": ExtResource("5_5gtgg")
 }],
 "loop": 1,
 "name": &"run",
@@ -55,10 +74,16 @@ size = Vector2(14, 30)
 editor_description = "Player of the game."
 collision_mask = 2
 script = ExtResource("1_qek5x")
+jump_height = 480
+
+[node name="bubble_sprite" type="AnimatedSprite2D" parent="." unique_id=905523891]
+position = Vector2(-6, 2)
+sprite_frames = SubResource("SpriteFrames_gur51")
 
 [node name="player_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=917298132]
 sprite_frames = SubResource("SpriteFrames_pp2t7")
 animation = &"idle"
+metadata/_edit_lock_ = true
 
 [node name="player_collision_shape" type="CollisionShape2D" parent="." unique_id=2141940819]
 position = Vector2(0, 1)
