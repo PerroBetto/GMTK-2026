@@ -3,14 +3,14 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $player_anim_sprite
 @onready var bubble: AnimatedSprite2D = $bubble_sprite
 
-# variables
-@export var health: int = 10
-
 # movement variables
 @export var speed: int = 1000  # how fast player gains momentum
-@export var clamp_speed: int = 150  # also considered maximum speed
+@export var max_speed: int = 150  # also considered maximum speed
 @export var jump_height: int = 400
 @export var friction: float = .30
+
+# dash speed
+@export var dash_speed: int = 500
 
 # movement states
 var sprinting: float = 1  # speed increase if sprinting
@@ -18,7 +18,12 @@ var sprinting: float = 1  # speed increase if sprinting
 
 var coyote_time: float  # allows the player to jump even after leaving platform
 @export var max_coyote: float = 30  # frames allowing for coyote time
-var jumping: bool = false  # detects when the player is actively jumping
+var jumping: bool = false: get = get_jumping  # detects when the player is actively jumping
+
+@export var max_dash_time: int = 10  # 10 frames
+var dash_timer: int
+var dashing: bool = false  # set when player is dashing
+var can_dash: bool = false: set = set_can_dash  # set when the player can dash during overtime
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -26,23 +31,17 @@ func _ready():
 	sprinting = 1
 	sprite.flip_h = false
 	bubble.play()
+	dash_timer = max_dash_time
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float):
 	# move the player
-	_player_move(delta)
+	player_move(delta)
 	# sprite.animation = "idle"
+	update_player_animations()
 
-# -- getters --
-func get_health():
-	return health
-
-func get_jumping():
-	return jumping
-
-
-func _player_move(delta: float):
+func player_move(delta: float):
 	"""
 	Handles player movement through inputs
 	"""
@@ -55,7 +54,7 @@ func _player_move(delta: float):
 		sprinting = 1
 
 	# obtain input vector
-	var input_vector: Vector2 = Input.get_vector("control_left", "control_right", "player_jump", "control_up")
+	var input_vector: Vector2 = Input.get_vector("control_left", "control_right", "control_up", "control_down")
 
 	# change horizontal flip
 	if input_vector.x > 0:
@@ -64,6 +63,13 @@ func _player_move(delta: float):
 	elif input_vector.x < 0:
 		sprite.flip_h = true
 		bubble.position = Vector2(6, 2)
+
+	player_dash(input_vector)
+
+	# early return if dashing
+	if dashing:
+		move_and_slide()
+		return
 
 	# handle horizontal movement
 	var x_vel_sign: float = sign(velocity.x)  # velocity sign for x
@@ -75,7 +81,10 @@ func _player_move(delta: float):
 
 	# update horizontal velocity if applicable
 	self.velocity.x += (input_vector.x * speed) * delta
-	self.velocity.x = clamp(self.velocity.x, -clamp_speed * sprinting, clamp_speed * sprinting)
+	# self.velocity.x = clamp(self.velocity.x, -clamp_speed * sprinting, clamp_speed * sprinting)
+	if abs(velocity.x) > max_speed * sprinting:
+		self.velocity.x -= x_vel_sign * speed*2 * delta
+
 
 	# check if not actively moving
 	if (not input_vector.x and velocity.x != 0):
@@ -83,23 +92,19 @@ func _player_move(delta: float):
 		if abs(velocity.x) < 20:
 			velocity.x = 0
 
-	if (velocity.x != 0):
-		sprite.animation = "run"
-		sprite.play("run", sprinting)
-	if (velocity.y != 0):
-		sprite.animation = "jump"
-
-	if (velocity.is_zero_approx()):
-		sprite.play("idle")
-
 	# vertical movement
 	if (Input.is_action_pressed("player_jump") and coyote_time > 0):
-		self.velocity.y = -jump_height
-		coyote_time = 0
-		jumping = true
+		if input_vector.y > 0:
+			self.position.y += 1
+		else:
+			self.velocity.y = -jump_height
+			coyote_time = 0
+			jumping = true
+
 	if (Input.is_action_just_released("player_jump") and jumping):
 		self.velocity.y = self.velocity.y * .5
 		jumping = false
+
 	if (jumping and self.velocity.y >= 0):
 		jumping = false
 
@@ -108,6 +113,7 @@ func _player_move(delta: float):
 		coyote_time -= 1
 	elif velocity.y == 0 and is_on_floor():
 		coyote_time = max_coyote
+		dash_timer = max_dash_time
 
 	# print("coyote_time: " + str(coyote_time) + "\njumping: " + str(jumping))
 	
@@ -115,3 +121,57 @@ func _player_move(delta: float):
 
 	# apply to move_and_slide
 	move_and_slide()
+
+func update_player_animations() -> void:
+	"""
+	Update the player animations every frame.
+	"""
+	if (abs(velocity.x) > 20):
+		sprite.animation = "run"
+		sprite.play("run", sprinting)
+	if (velocity.y != 0):
+		sprite.animation = "jump"
+
+	if (velocity.is_zero_approx()):
+		sprite.play("idle")
+
+func player_dash(input_vector: Vector2) -> void:
+	"""
+	Player dash mechanic.
+
+	check if in air. If so, the next jump executes a dash in the direction
+	corresponding to the input vector.
+	"""
+
+	# check if the player can dash
+	if can_dash and not dashing and dash_timer > 0:
+		# check if the player is in air and they press the jump button
+		if (Input.is_action_just_pressed("player_jump") and velocity.y != 0):
+			# set dash true
+			dashing = true
+			dash_timer = max_dash_time
+	
+	if dashing:
+		velocity = input_vector * dash_speed
+		dash_timer-=1
+
+		# check for collisions
+		# if is_on_wall() or is_on_ceiling() or is_on_floor():
+		# 	dashing = false
+
+	if dashing and dash_timer <= 0:
+		dashing = false
+
+
+# --- getters ---
+
+func get_jumping():
+	return jumping
+
+func get_can_dash():
+	return can_dash
+
+# --- setters ---
+
+func set_can_dash(status: bool) -> void:
+	can_dash = status

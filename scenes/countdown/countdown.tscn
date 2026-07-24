@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://sfc3pdmipkyf"]
+
+[ext_resource type="Script" uid="uid://dqcabr1uo5g5b" path="res://scripts/count_down/timer.gd" id="1_r25xj"]
+
+[node name="countdown" type="Timer" unique_id=2021780537]
+one_shot = true
+script = ExtResource("1_r25xj")

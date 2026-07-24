@@ -75,6 +75,7 @@ editor_description = "Player of the game."
 collision_mask = 2
 script = ExtResource("1_qek5x")
 jump_height = 480
+max_dash_time = 5
 
 [node name="bubble_sprite" type="AnimatedSprite2D" parent="." unique_id=905523891]
 position = Vector2(-6, 2)

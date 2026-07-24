@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bylx0o2tf8jrr"]
+
+[ext_resource type="Texture2D" uid="uid://dnvhm4jtlmku" path="res://assets/graphics/ui/tank_ui1.png" id="1_bwn2y"]
+[ext_resource type="Texture2D" uid="uid://ck513fhcvcotw" path="res://assets/graphics/ui/tank_ui2.png" id="2_b38wg"]
+[ext_resource type="Texture2D" uid="uid://cuwhjdcpwf2vf" path="res://assets/graphics/ui/tank_ui3.png" id="3_io8cl"]
+[ext_resource type="FontFile" uid="uid://bgl7yrg6bhrtx" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="4_b38wg"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_gxf21"]
+frames = 3
+frame_0/texture = ExtResource("1_bwn2y")
+frame_0/duration = 0.5
+frame_1/texture = ExtResource("2_b38wg")
+frame_1/duration = 0.5
+frame_2/texture = ExtResource("3_io8cl")
+frame_2/duration = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_pp2t7"]
+font = ExtResource("4_b38wg")
+font_size = 32
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_gur51"]
+font = ExtResource("4_b38wg")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[node name="tank_ui" type="Control" unique_id=1331088479]
+layout_mode = 3
+anchors_preset = 0
+metadata/_edit_group_ = true
+
+[node name="tank_texture" type="TextureRect" parent="." unique_id=2052583336]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 128.0
+grow_horizontal = 2
+texture = SubResource("AnimatedTexture_gxf21")
+
+[node name="label_container" type="HBoxContainer" parent="." unique_id=1654919911]
+custom_minimum_size = Vector2(70, 0)
+propagate_maximum_size = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 30.0
+offset_right = 35.0
+offset_bottom = 62.0
+grow_horizontal = 2
+alignment = 1
+metadata/_edit_group_ = true
+
+[node name="time_label" type="Label" parent="label_container" unique_id=977552661]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "2"
+label_settings = SubResource("LabelSettings_pp2t7")
+horizontal_alignment = 2
+
+[node name="decimal_label" type="Label" parent="label_container" unique_id=1027090034]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
+text = ".23"
+label_settings = SubResource("LabelSettings_gur51")
+vertical_alignment = 2

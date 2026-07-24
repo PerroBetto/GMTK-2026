@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bcqtxfi2v4xi"]
+
+[ext_resource type="PackedScene" uid="uid://bylx0o2tf8jrr" path="res://scenes/ui/tank_ui.tscn" id="1_nv1a2"]
+[ext_resource type="Script" uid="uid://bw4pa873llbqd" path="res://scripts/ui/interface.gd" id="1_vexwb"]
+
+[node name="interface" type="Control" unique_id=1256215084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vexwb")
+metadata/_edit_group_ = true
+
+[node name="tank_ui" parent="." unique_id=1331088479 instance=ExtResource("1_nv1a2")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2

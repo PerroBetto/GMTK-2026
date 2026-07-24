@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ccyb6512gnypy"]
+
+[ext_resource type="Script" uid="uid://cjholh4268xb5" path="res://scripts/tiles/algae.gd" id="1_grefi"]
+[ext_resource type="Texture2D" uid="uid://s0woxrbyaaq4" path="res://assets/graphics/tiles/algae/algae1.png" id="2_peayc"]
+[ext_resource type="Texture2D" uid="uid://ca01uugk2vw0a" path="res://assets/graphics/tiles/algae/algae2.png" id="3_1er8l"]
+[ext_resource type="Texture2D" uid="uid://l40f5gnf73m6" path="res://assets/graphics/tiles/algae/algae3.png" id="4_o6wjk"]
+[ext_resource type="Texture2D" uid="uid://4eiy0wap28go" path="res://assets/graphics/tiles/algae/algae4.png" id="5_5j8il"]
+[ext_resource type="Texture2D" uid="uid://sfghkjw4oldl" path="res://assets/graphics/tiles/algae/algae5.png" id="6_d4gm0"]
+[ext_resource type="Texture2D" uid="uid://c71c4d46u4uy8" path="res://assets/graphics/tiles/algae/algae6.png" id="7_17oeh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pp2t7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_peayc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1er8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_o6wjk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5j8il")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5j8il")
+}],
+"loop": 1,
+"name": &"growth",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d4gm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_17oeh")
+}],
+"loop": 1,
+"name": &"pulse",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pp2t7"]
+size = Vector2(16, 16)
+
+[node name="algae" type="StaticBody2D" unique_id=1674830324]
+collision_layer = 2
+script = ExtResource("1_grefi")
+metadata/_edit_group_ = true
+
+[node name="algae_sprite" type="AnimatedSprite2D" parent="." unique_id=401506183]
+sprite_frames = SubResource("SpriteFrames_pp2t7")
+animation = &"growth"
+
+[node name="algae_collision" type="CollisionShape2D" parent="." unique_id=393026937]
+shape = SubResource("RectangleShape2D_pp2t7")

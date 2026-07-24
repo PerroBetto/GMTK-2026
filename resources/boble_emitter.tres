@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="BobleEmitter" format=3 uid="uid://cp4qs18r3r333"]
+
+[ext_resource type="Script" uid="uid://dylk7ooh0ygtb" path="res://scripts/collectible/refill/boble_emitter.gd" id="1_5kxa3"]
+
+[resource]
+script = ExtResource("1_5kxa3")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7ujms82ql1y5"]
+
+[ext_resource type="Script" uid="uid://3kldojkiqphh" path="res://scripts/tiles/algae_control.gd" id="1_pqfb3"]
+
+[node name="algae_control" type="Node" unique_id=138732707]
+script = ExtResource("1_pqfb3")
+
+[node name="next_algae" type="Timer" parent="." unique_id=595639254]
+wait_time = 30.0
+autostart = true
+
+[node name="update_algae" type="Timer" parent="." unique_id=736168773]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="next_algae" to="." method="_on_next_algae_timeout"]
+[connection signal="timeout" from="update_algae" to="." method="_on_update_algae_timeout"]

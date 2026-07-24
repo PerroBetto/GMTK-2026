@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d15mk6ggih008"]
+
+[ext_resource type="Texture2D" uid="uid://d3m1o2e7shqt8" path="res://assets/graphics/collectible/refill/refill.png" id="1_6f4p2"]
+[ext_resource type="Script" uid="uid://cfy07nk3e0ey2" path="res://scripts/collectible/refill/boble.gd" id="1_b8i5c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pp2t7"]
+radius = 16.0
+
+[node name="boble" type="Area2D" unique_id=1933552577]
+collision_layer = 4
+script = ExtResource("1_b8i5c")
+value = 2.0
+metadata/_edit_group_ = true
+
+[node name="boble_sprite" type="Sprite2D" parent="." unique_id=1704841033]
+texture = ExtResource("1_6f4p2")
+
+[node name="boble_collide" type="CollisionShape2D" parent="." unique_id=1505587759]
+shape = SubResource("CircleShape2D_pp2t7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

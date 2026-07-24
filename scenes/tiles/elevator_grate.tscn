@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmmw76b27dfll"]
+
+[ext_resource type="Texture2D" uid="uid://b6qyw2rnt1tlg" path="res://assets/graphics/tiles/elevator_grate.png" id="1_gat57"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_63kyt"]
+texture = ExtResource("1_gat57")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_pp2t7"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_63kyt")
+
+[node name="elevator_grate" type="TileMapLayer" unique_id=1270786722]
+tile_set = SubResource("TileSet_pp2t7")
