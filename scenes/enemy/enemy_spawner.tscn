@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c5t222ch1b384"]
+
+[ext_resource type="Script" uid="uid://c0e22sx0cvja8" path="res://scripts/enemy/enemy_spawner.gd" id="1_s18fs"]
+
+[node name="enemy_spawner" type="Node" unique_id=1182903466]
+script = ExtResource("1_s18fs")
+enemy_spawn_timer = 13.0
+
+[node name="enemy_timer" type="Timer" parent="." unique_id=1384636420]
+
+[connection signal="timeout" from="enemy_timer" to="." method="_on_enemy_timer_timeout"]

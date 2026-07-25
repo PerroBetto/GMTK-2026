@@ -1,7 +1,7 @@
 """
 Algae spawns and grows out slowly over time.
 """
-class_name algae
+class_name Algae
 extends StaticBody2D
 
 @onready var collision_box: CollisionShape2D = $algae_collision
@@ -33,7 +33,6 @@ func _process(_delta):
 			sprite.play()
 			set_collision_layer_value(2, true)
 			# collision_box.disabled = false
-
 
 func grow() -> void:
 	"""

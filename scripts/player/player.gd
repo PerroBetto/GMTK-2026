@@ -41,6 +41,8 @@ var can_dash: bool = false: set = set_can_dash  # set when the player can dash d
 @export var max_invincibility: int = 30
 var inv_timer: int
 
+var machete_deplete: bool = true
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# initialize variables
@@ -125,14 +127,16 @@ func player_move(delta: float):
 			velocity.x = 0
 
 	# vertical movement
+	if (Input.is_action_pressed("control_down") and is_on_floor()):
+		self.position.y += 1
+		coyote_time = 0
+		jumping = true
+
 	if (Input.is_action_pressed("player_jump") and coyote_time > 0):
-		if input_vector.y > 0:
-			self.position.y += 1
-		else:
-			self.velocity.y = -jump_height
-			coyote_time = 0
-			jumping = true
-			sounds.call("play_sound", "jump")
+		self.velocity.y = -jump_height
+		coyote_time = 0
+		jumping = true
+		sounds.call("play_sound", "jump")
 
 	if (Input.is_action_just_released("player_jump") and jumping):
 		self.velocity.y = self.velocity.y * .5
@@ -145,8 +149,6 @@ func player_move(delta: float):
 	if (not is_on_floor() and coyote_time > 0):
 		coyote_time -= 1
 	elif velocity.y == 0 and is_on_floor():
-		if coyote_time != max_coyote:
-			sounds.call("play_sound", "footstep")
 		coyote_time = max_coyote
 		dash_timer = max_dash_time
 
@@ -211,7 +213,6 @@ func swing_machete() -> void:
 
 	if (Input.is_action_just_pressed("player_action_a") and available_swings > 0):
 		action_a.emit()
-		available_swings -= 1
 	
 func damage_tank(amount: float) -> void:
 	"""
@@ -248,7 +249,21 @@ func set_can_dash(status: bool) -> void:
 
 
 func _on_stuck_check_body_entered(body: Node2D):
-	if body is algae:
+	if body is Algae:
 		if not death_sounds.playing:
 			death_sounds.call("play_sound", "algae")
+		damage_tank(5)
+
+func _on_machete_hit(_value: int):
+	if machete_deplete:
+		available_swings -= 1
+		machete_deplete = false
+
+
+func _on_machete_reset():
+	machete_deplete = true
+
+
+func _on_stuck_check_area_entered(area: Area2D):
+	if area is Enemy:
 		damage_tank(5)

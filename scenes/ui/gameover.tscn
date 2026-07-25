@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://8mgbmlh01fij"]
+
+[ext_resource type="Script" uid="uid://dei2whd1ijnii" path="res://scenes/ui/gameover.gd" id="1_valnw"]
+[ext_resource type="FontFile" uid="uid://bgl7yrg6bhrtx" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="1_xg0lb"]
+[ext_resource type="FontFile" uid="uid://bp1x550y35840" path="res://assets/fonts/Perfect DOS VGA 437.ttf" id="2_sxuf3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pp2t7"]
+font = ExtResource("1_xg0lb")
+font_size = 64
+outline_size = 10
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_valnw"]
+font = ExtResource("2_sxuf3")
+outline_size = 3
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_58jn4"]
+font = ExtResource("2_sxuf3")
+outline_size = 3
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="gameover" type="Control" unique_id=1126845399]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -77.0
+offset_right = 20.0
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_valnw")
+metadata/_edit_use_anchors_ = true
+
+[node name="v_box" type="VBoxContainer" parent="." unique_id=1241329369]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_right = 180.0
+offset_bottom = 64.0
+grow_horizontal = 2
+
+[node name="GAMEOVER" type="Label" parent="v_box" unique_id=368114033]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_pp2t7")
+horizontal_alignment = 1
+
+[node name="time" type="Label" parent="v_box" unique_id=1549516363]
+layout_mode = 2
+text = "10:00.00"
+label_settings = SubResource("LabelSettings_valnw")
+horizontal_alignment = 1
+
+[node name="score" type="Label" parent="v_box" unique_id=148843651]
+layout_mode = 2
+text = "SCORE: 2050"
+label_settings = SubResource("LabelSettings_58jn4")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="v_box" unique_id=1574185322]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return to Slugatory"
+autowrap_trim_flags = 192
+icon_alignment = 1
+
+[connection signal="pressed" from="v_box/Button" to="." method="_on_button_pressed"]

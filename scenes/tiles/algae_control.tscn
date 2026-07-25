@@ -7,14 +7,14 @@
 
 [node name="algae_control" type="Node" unique_id=138732707]
 script = ExtResource("1_pqfb3")
+update_algae_time = 2.0
+max_algae = 100
 
 [node name="next_algae" type="Timer" parent="." unique_id=595639254]
 wait_time = 15.0
-autostart = true
 
 [node name="update_algae" type="Timer" parent="." unique_id=736168773]
 wait_time = 4.0
-autostart = true
 
 [node name="algae_grow" parent="." unique_id=1938451905 instance=ExtResource("2_5xbvm")]
 bus = &"sfx_algae"

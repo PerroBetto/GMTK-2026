@@ -7,7 +7,7 @@ extends Timer
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if running:
-		start(max_tank_life/2)
+		start(max_tank_life * 1.5)
 
 func update_timer(added_time: float) -> void:
 	# check to make sure we dont surpass true_max

@@ -46,7 +46,7 @@ animations = [{
 size = Vector2(16, 16)
 
 [node name="algae" type="StaticBody2D" unique_id=1674830324]
-collision_layer = 18
+collision_layer = 34
 script = ExtResource("1_grefi")
 metadata/_edit_group_ = true
 

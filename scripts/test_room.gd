@@ -13,11 +13,22 @@ extends Node
 # swing emitter
 @export var swing_emitter: Node2D
 
+# enemy spawner
+@export var enemy_spawner: Node
+
 var debug: Label  # debug for easier making
+
+# game state
+enum game_state { RUNNING, GAMEOVER }
+var curr_state: int  # current state of the game
+
+# own timer for total time
+var total_time: float = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# add debug to testing room
+	curr_state = game_state.RUNNING  # playing
 	debug = Label.new()
 	debug.visible_characters = 0
 	add_child(debug)
@@ -27,8 +38,11 @@ func _ready():
 	boble.boble_collected.connect(boble_collected)
 	add_child(boble)
 
+	get_tree().paused = false
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
+	total_time += _delta
 	# handle debug
 	debug_handle()
 
@@ -70,7 +84,8 @@ func debug_handle():
 	# 	time=" + str(countdown.time_left)
 
 	var algae_debug: String = "\nAlgae:
-		amount=" + str(algae_control.call("get_algae"))
+		amount=" + str(algae_control.call("get_algae")) + "
+		update_time=" + str(algae_control.call("get_update_timer"))
 
 	# compile debug
 	debug.text += player_debug + algae_debug
@@ -79,17 +94,22 @@ func interface_update() -> void:
 	interface.call("update_label", countdown.time_left)
 	interface.call("update_swings_amount", player.call("get_available_swings"))
 
+	interface.call("update_time", total_time)
+
 func player_update() -> void:
 	# check if the player can dash
 	if (countdown.time_left > countdown.max_tank_life):
 		player.can_dash = true
+		enemy_spawner.call("set_state", 0)
 	else:
 		player.can_dash = false
+		enemy_spawner.call("set_state", 1)
 
 # --- signals ---
 
 func boble_collected(time_value: float):
 	# print("boble collected")
+	interface.call("add_to_score", 5)
 	countdown.call("update_timer", time_value)
 
 	# create new boble
@@ -102,10 +122,21 @@ func boble_collected(time_value: float):
 func _on_player_body_damage(damage: float):
 	countdown.call("update_timer", -damage)
 
+# game over
 func _on_countdown_timeout():
 	get_tree().paused = true
+	curr_state = game_state.GAMEOVER
+	interface.call("enable_gameover")
 
 
 func _on_swing_emit_swing_collect():
 	# add to player swings
 	player.call("add_swing")
+
+
+func _on_machete_hit(score: int):
+	interface.call("add_to_score", score)
+
+
+func _on_interface_restart_game():
+	get_tree().reload_current_scene()

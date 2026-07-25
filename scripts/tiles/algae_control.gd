@@ -12,6 +12,12 @@ var algae_scene: PackedScene = preload("res://scenes/tiles/algae.tscn")
 @onready var sound_growth: AudioStreamPlayer = $algae_grow
 @onready var sound_death: AudioStreamPlayer = $algae_death
 
+# timing values
+@export var next_algae_time: float = 15
+@export var update_algae_time: float = 4
+
+@onready var next_timer: Timer = $next_algae
+@onready var update_timer: Timer = $update_algae
 
 # rng
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -20,14 +26,17 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @export var unit_value: int = 16  # size of a single algae unit
 @export var top_left: Array[int] = [32, 128]  # top left of first tile
 
-enum states {SPAWNING, PAUSED}
+@export var max_algae: int = 150
+
+enum states {SPAWNING, PAUSED_NEXT, PAUSED_ALL}
 @export var state: int = states.SPAWNING
 
 var algae_in_play: Dictionary  # dictionary containing all algae on field
 
 # Called when the node enters the scene tree for the first time.
-# func _ready():
-# 	create_algae()
+func _ready():
+	next_timer.start(next_algae_time)
+	update_timer.start(update_algae_time)
 
 func create_algae() -> void:
 	"""
@@ -136,22 +145,43 @@ func update_algae() -> void:
 		var algae_array: Array = str_to_var(algae_key)
 		var neighbors: int = get_algae_neighbors(algae_array)
 
-		if neighbors <= 4:
+		if neighbors <= 5:
 			# grow
 			for i in range(2):
 				algae_array[i] += rng.randi_range(-1, +1)
 			create_algae_at(algae_array)
 
-		elif neighbors >= 5:
+		elif neighbors >= 7:
 			destroy_algae(algae_array)
+	
+	# check algae at play and change timing accordingly
+	var algae_count: int = get_algae()
+	if algae_count > max_algae:
+		state = states.PAUSED_ALL
+	elif algae_count > max_algae * .5:
+		state = states.PAUSED_NEXT
+	update_timer.start(update_algae_time + (20 * float(algae_count)/max_algae))
 
 func get_algae() -> int:
 	return len(algae_in_play)
+
+func get_update_timer() -> float:
+	return update_timer.time_left
 
 func _on_next_algae_timeout():
 	if state == states.SPAWNING:
 		create_algae()
 
 func _on_update_algae_timeout():
-	if state == states.SPAWNING:
+	if state == states.SPAWNING or state == states.PAUSED_NEXT:
 		update_algae()
+	elif get_algae() < max_algae:
+		state = states.PAUSED_NEXT
+
+# timer funcitons
+
+func stop_next_timer() -> void:
+	next_timer.stop()
+
+func stop_update_timer() -> void:
+	update_timer.stop()

@@ -5,3 +5,5 @@
 [node name="countdown" type="Timer" unique_id=2021780537]
 one_shot = true
 script = ExtResource("1_r25xj")
+max_tank_life = 15.0
+true_max = 30.0

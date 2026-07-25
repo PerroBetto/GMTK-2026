@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cd6v7b1sgy4h8"]
+
+[ext_resource type="FontFile" uid="uid://bp1x550y35840" path="res://assets/fonts/Perfect DOS VGA 437.ttf" id="1_4ypu1"]
+[ext_resource type="Script" uid="uid://btbaycn4x82xo" path="res://scenes/ui/score_time.gd" id="1_n6ui6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ivwlv"]
+font = ExtResource("1_4ypu1")
+outline_size = 3
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w3v0r"]
+font = ExtResource("1_4ypu1")
+outline_size = 3
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[node name="score_time" type="Control" unique_id=2040792654]
+layout_mode = 3
+anchor_left = 0.5953125
+anchor_right = 0.5953125
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_n6ui6")
+metadata/_edit_use_anchors_ = true
+
+[node name="v_box" type="VBoxContainer" parent="." unique_id=2037945142]
+layout_mode = 1
+offset_right = 99.0
+offset_bottom = 50.0
+
+[node name="time" type="Label" parent="v_box" unique_id=916191397]
+layout_mode = 2
+text = "10:00.00"
+label_settings = SubResource("LabelSettings_ivwlv")
+
+[node name="score" type="Label" parent="v_box" unique_id=1978967338]
+layout_mode = 2
+text = "SCORE: 2050"
+label_settings = SubResource("LabelSettings_w3v0r")

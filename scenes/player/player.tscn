@@ -101,7 +101,7 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_f62if")
 
 [node name="stuck_check" type="Area2D" parent="." unique_id=1914429949]
-collision_mask = 2
+collision_mask = 18
 
 [node name="stuck_collision" type="CollisionShape2D" parent="stuck_check" unique_id=748257071]
 shape = SubResource("SegmentShape2D_h17s1")
@@ -122,10 +122,11 @@ sound_effects = Dictionary[String, AudioStream]({
 })
 
 [node name="death_sounds" parent="." unique_id=484297852 instance=ExtResource("11_je7p5")]
-volume_db = 9.256
+volume_db = -1.372
 bus = &"sfx_player"
 sound_effects = Dictionary[String, AudioStream]({
 "algae": ExtResource("15_fcs02")
 })
 
+[connection signal="area_entered" from="stuck_check" to="." method="_on_stuck_check_area_entered"]
 [connection signal="body_entered" from="stuck_check" to="." method="_on_stuck_check_body_entered"]

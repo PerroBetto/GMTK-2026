@@ -5,6 +5,9 @@ can be collected, and cuts down enemies.
 """
 extends Node2D
 
+signal hit
+signal reset
+
 @onready var sprite: Sprite2D = $machete_sprite
 @onready var attack_box: Area2D = $attack_box
 @onready var sounds: AudioStreamPlayer = $sound_manager
@@ -48,6 +51,7 @@ func _process(_delta):
 		attack_box.monitoring = false
 		self.modulate.a = 0
 		state = states.EQUIPPED
+		reset.emit()
 
 # animation
 func swing_machete() -> void:
@@ -91,12 +95,18 @@ func _on_player_body_orient_shift(shift: bool):
 
 # detect algae
 func _on_attack_box_body_entered(body: Node2D):
-	if body is algae:
+	if body is Algae:
 		body.call("destroy")
-
+		hit.emit(1)
 
 func _on_player_body_action_a():
 	state = states.SWINGING
 	attack_box.monitoring = true
 	self.modulate.a = 1
 	swing_machete()
+
+
+func _on_attack_box_area_entered(area: Area2D):
+	if area is Enemy:
+		area.call("destroy")
+		hit.emit(10)
