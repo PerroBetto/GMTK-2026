@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dnajxp4x8u3q5"]
+
+[ext_resource type="Texture2D" uid="uid://btyflsewxhfke" path="res://assets/graphics/items/machete.png" id="1_67u1p"]
+[ext_resource type="Script" uid="uid://o55yspbm3jqj" path="res://scripts/items/machete.gd" id="1_k3agi"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="3_5hqof"]
+[ext_resource type="AudioStream" uid="uid://b1116e62jg6og" path="res://assets/sounds/machete_sounds/slash.wav" id="4_qwryd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwryd"]
+size = Vector2(8, 32)
+
+[node name="machete" type="Node2D" unique_id=987875023]
+script = ExtResource("1_k3agi")
+bottom_swing = 2.356
+swing_duration = 0.3
+metadata/_edit_group_ = true
+
+[node name="machete_sprite" type="Sprite2D" parent="." unique_id=1801439795]
+position = Vector2(0, -11)
+texture = ExtResource("1_67u1p")
+
+[node name="attack_box" type="Area2D" parent="." unique_id=316498426]
+position = Vector2(0, -11)
+collision_layer = 8
+collision_mask = 18
+metadata/_edit_group_ = true
+
+[node name="attack_collision" type="CollisionShape2D" parent="attack_box" unique_id=1296308202]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_qwryd")
+debug_color = Color(0.97120744, 0, 0.45275337, 0.41960785)
+
+[node name="sound_manager" parent="." unique_id=1938451905 instance=ExtResource("3_5hqof")]
+volume_db = -10.0
+max_polyphony = 2
+bus = &"sfx_items"
+sound_effects = Dictionary[String, AudioStream]({
+"slash": ExtResource("4_qwryd")
+})
+
+[connection signal="body_entered" from="attack_box" to="." method="_on_attack_box_body_entered"]

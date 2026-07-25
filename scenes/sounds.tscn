@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csqjv1aef0ejl"]
+
+[ext_resource type="Script" uid="uid://5bnfdrm5r5ag" path="res://scripts/sound_manager.gd" id="1_umdxc"]
+
+[node name="sound_manager" type="AudioStreamPlayer" unique_id=1938451905]
+volume_db = -12.0
+script = ExtResource("1_umdxc")

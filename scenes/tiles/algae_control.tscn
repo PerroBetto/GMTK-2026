@@ -1,17 +1,32 @@
 [gd_scene format=3 uid="uid://c7ujms82ql1y5"]
 
 [ext_resource type="Script" uid="uid://3kldojkiqphh" path="res://scripts/tiles/algae_control.gd" id="1_pqfb3"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="2_5xbvm"]
+[ext_resource type="AudioStream" uid="uid://d3wdamktgnuev" path="res://assets/sounds/algae_sounds/algaegrowth.wav" id="3_s0m7u"]
+[ext_resource type="AudioStream" uid="uid://17gvpohlqevd" path="res://assets/sounds/algae_sounds/algae_death.wav" id="4_252f8"]
 
 [node name="algae_control" type="Node" unique_id=138732707]
 script = ExtResource("1_pqfb3")
 
 [node name="next_algae" type="Timer" parent="." unique_id=595639254]
-wait_time = 30.0
+wait_time = 15.0
 autostart = true
 
 [node name="update_algae" type="Timer" parent="." unique_id=736168773]
-wait_time = 10.0
+wait_time = 4.0
 autostart = true
+
+[node name="algae_grow" parent="." unique_id=1938451905 instance=ExtResource("2_5xbvm")]
+bus = &"sfx_algae"
+sound_effects = Dictionary[String, AudioStream]({
+"growth": ExtResource("3_s0m7u")
+})
+
+[node name="algae_death" parent="." unique_id=1976736817 instance=ExtResource("2_5xbvm")]
+bus = &"sfx_algae"
+sound_effects = Dictionary[String, AudioStream]({
+"death": ExtResource("4_252f8")
+})
 
 [connection signal="timeout" from="next_algae" to="." method="_on_next_algae_timeout"]
 [connection signal="timeout" from="update_algae" to="." method="_on_update_algae_timeout"]

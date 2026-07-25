@@ -9,6 +9,10 @@ extends Node
 # algae scene
 var algae_scene: PackedScene = preload("res://scenes/tiles/algae.tscn")
 
+@onready var sound_growth: AudioStreamPlayer = $algae_grow
+@onready var sound_death: AudioStreamPlayer = $algae_death
+
+
 # rng
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -16,11 +20,14 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 @export var unit_value: int = 16  # size of a single algae unit
 @export var top_left: Array[int] = [32, 128]  # top left of first tile
 
+enum states {SPAWNING, PAUSED}
+@export var state: int = states.SPAWNING
+
 var algae_in_play: Dictionary  # dictionary containing all algae on field
 
 # Called when the node enters the scene tree for the first time.
-func _ready():
-	create_algae()
+# func _ready():
+# 	create_algae()
 
 func create_algae() -> void:
 	"""
@@ -76,6 +83,7 @@ func create_algae_at(algae_pos: Array) -> bool:
 	algae_in_play.set(str(algae_pos), algae_instance)
 
 	add_child(algae_instance)
+	sound_growth.call("play_sound", "growth")
 	return true
 
 
@@ -87,6 +95,7 @@ func destroy_algae(algae_pos: Array):
 	if algae_in_play.has(str(algae_pos)):
 		algae_in_play[str(algae_pos)].queue_free()
 		algae_in_play.erase(str(algae_pos))
+		sound_death.call("play_sound", "death")
 
 func get_algae_neighbors(algae_pos: Array) -> int:
 	"""
@@ -136,8 +145,13 @@ func update_algae() -> void:
 		elif neighbors >= 5:
 			destroy_algae(algae_array)
 
+func get_algae() -> int:
+	return len(algae_in_play)
+
 func _on_next_algae_timeout():
-	create_algae()
+	if state == states.SPAWNING:
+		create_algae()
 
 func _on_update_algae_timeout():
-	update_algae()
+	if state == states.SPAWNING:
+		update_algae()

@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://d3m1o2e7shqt8" path="res://assets/graphics/collectible/refill/refill.png" id="1_6f4p2"]
 [ext_resource type="Script" uid="uid://cfy07nk3e0ey2" path="res://scripts/collectible/refill/boble.gd" id="1_b8i5c"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="3_3e1vw"]
+[ext_resource type="AudioStream" uid="uid://b0kqmywe6idjh" path="res://assets/sounds/collectible_sounds/refill.wav" id="4_8dfpm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pp2t7"]
 radius = 16.0
@@ -17,5 +19,12 @@ texture = ExtResource("1_6f4p2")
 
 [node name="boble_collide" type="CollisionShape2D" parent="." unique_id=1505587759]
 shape = SubResource("CircleShape2D_pp2t7")
+
+[node name="collect_sound" parent="." unique_id=1938451905 instance=ExtResource("3_3e1vw")]
+pitch_scale = 0.8
+bus = &"sfx_items"
+sound_effects = Dictionary[String, AudioStream]({
+"collect": ExtResource("4_8dfpm")
+})
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

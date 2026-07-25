@@ -1,7 +1,17 @@
+class_name Player
 extends CharacterBody2D
+
+signal orient_shift
+signal action_a
+signal damage
 
 @onready var sprite: AnimatedSprite2D = $player_anim_sprite
 @onready var bubble: AnimatedSprite2D = $bubble_sprite
+@onready var sounds: AudioStreamPlayer = $reg_sounds
+@onready var dash_sound: AudioStreamPlayer = $dash_sound
+@onready var death_sounds: AudioStreamPlayer = $death_sounds
+
+var previous_frame: int
 
 # movement variables
 @export var speed: int = 1000  # how fast player gains momentum
@@ -25,6 +35,12 @@ var dash_timer: int
 var dashing: bool = false  # set when player is dashing
 var can_dash: bool = false: set = set_can_dash  # set when the player can dash during overtime
 
+@export var available_swings: int = 0  # amount of swings the player can use
+
+# invincibility
+@export var max_invincibility: int = 30
+var inv_timer: int
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	# initialize variables
@@ -32,7 +48,9 @@ func _ready():
 	sprite.flip_h = false
 	bubble.play()
 	dash_timer = max_dash_time
+	inv_timer = max_invincibility
 
+	previous_frame = sprite.frame
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float):
@@ -40,6 +58,18 @@ func _physics_process(delta: float):
 	player_move(delta)
 	# sprite.animation = "idle"
 	update_player_animations()
+	# check for swings
+	swing_machete()
+
+	# wrap
+	if position.x > 656:
+		position.x = -16
+	if position.x < -16:
+		position.x = 656
+
+	# check invincibility
+	if inv_timer > 0:
+		inv_timer -= 1
 
 func player_move(delta: float):
 	"""
@@ -58,9 +88,11 @@ func player_move(delta: float):
 
 	# change horizontal flip
 	if input_vector.x > 0:
+		orient_shift.emit(false)
 		sprite.flip_h = false
 		bubble.position = Vector2(-6, 2)
 	elif input_vector.x < 0:
+		orient_shift.emit(true)
 		sprite.flip_h = true
 		bubble.position = Vector2(6, 2)
 
@@ -100,6 +132,7 @@ func player_move(delta: float):
 			self.velocity.y = -jump_height
 			coyote_time = 0
 			jumping = true
+			sounds.call("play_sound", "jump")
 
 	if (Input.is_action_just_released("player_jump") and jumping):
 		self.velocity.y = self.velocity.y * .5
@@ -112,6 +145,8 @@ func player_move(delta: float):
 	if (not is_on_floor() and coyote_time > 0):
 		coyote_time -= 1
 	elif velocity.y == 0 and is_on_floor():
+		if coyote_time != max_coyote:
+			sounds.call("play_sound", "footstep")
 		coyote_time = max_coyote
 		dash_timer = max_dash_time
 
@@ -134,6 +169,12 @@ func update_player_animations() -> void:
 
 	if (velocity.is_zero_approx()):
 		sprite.play("idle")
+	
+	# check if we should play footstep sound
+	if sprite.animation == "run" and (sprite.frame == 1 or sprite.frame == 3) and sprite.frame != previous_frame:
+		sounds.call("play_sound", "footstep")
+	
+	previous_frame = sprite.frame
 
 func player_dash(input_vector: Vector2) -> void:
 	"""
@@ -150,6 +191,7 @@ func player_dash(input_vector: Vector2) -> void:
 			# set dash true
 			dashing = true
 			dash_timer = max_dash_time
+			dash_sound.call("play_sound", "dash")
 	
 	if dashing:
 		velocity = input_vector * dash_speed
@@ -162,6 +204,28 @@ func player_dash(input_vector: Vector2) -> void:
 	if dashing and dash_timer <= 0:
 		dashing = false
 
+func swing_machete() -> void:
+	"""
+	check for input and available swings >= 0.
+	"""
+
+	if (Input.is_action_just_pressed("player_action_a") and available_swings > 0):
+		action_a.emit()
+		available_swings -= 1
+	
+func damage_tank(amount: float) -> void:
+	"""
+	emit damage, and begin ticking down invincibility
+	"""
+
+	# not invincible
+	if inv_timer <= 0:
+		inv_timer = max_invincibility
+		damage.emit(amount)
+
+func add_swing() -> void:
+	# add a single swing
+	available_swings += 1
 
 # --- getters ---
 
@@ -171,7 +235,20 @@ func get_jumping():
 func get_can_dash():
 	return can_dash
 
+func get_available_swings():
+	return available_swings
+
+func get_inv_timer():
+	return inv_timer
+
 # --- setters ---
 
 func set_can_dash(status: bool) -> void:
 	can_dash = status
+
+
+func _on_stuck_check_body_entered(body: Node2D):
+	if body is algae:
+		if not death_sounds.playing:
+			death_sounds.call("play_sound", "algae")
+		damage_tank(5)

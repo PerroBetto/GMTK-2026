@@ -10,6 +10,11 @@
 [ext_resource type="Texture2D" uid="uid://bar61qipu7ygs" path="res://assets/graphics/player/player3.png" id="5_5gtgg"]
 [ext_resource type="Texture2D" uid="uid://cq4pdr2lhj0oi" path="res://assets/graphics/player/bubble_tank4.png" id="5_gx1jg"]
 [ext_resource type="Texture2D" uid="uid://dwq4tgu6sb86t" path="res://assets/graphics/player/player4.png" id="6_h17s1"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="11_je7p5"]
+[ext_resource type="AudioStream" uid="uid://b0kcnp6y0j1ti" path="res://assets/sounds/player_sounds/jump.wav" id="12_fm80t"]
+[ext_resource type="AudioStream" uid="uid://biu1xdicflhua" path="res://assets/sounds/player_sounds/footstep.wav" id="12_ugbui"]
+[ext_resource type="AudioStream" uid="uid://ddww3m4tp5hp1" path="res://assets/sounds/player_sounds/dash.wav" id="14_ugbui"]
+[ext_resource type="AudioStream" uid="uid://b8q0qti34a2oa" path="res://assets/sounds/player_sounds/death_by_algae.wav" id="15_fcs02"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gur51"]
 animations = [{
@@ -70,11 +75,16 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f62if"]
 size = Vector2(14, 30)
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_h17s1"]
+a = Vector2(0, -8)
+
 [node name="player_body" type="CharacterBody2D" unique_id=1811371285]
 editor_description = "Player of the game."
 collision_mask = 2
 script = ExtResource("1_qek5x")
 jump_height = 480
+friction = 0.2
+max_coyote = 5.0
 max_dash_time = 5
 
 [node name="bubble_sprite" type="AnimatedSprite2D" parent="." unique_id=905523891]
@@ -83,9 +93,39 @@ sprite_frames = SubResource("SpriteFrames_gur51")
 
 [node name="player_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=917298132]
 sprite_frames = SubResource("SpriteFrames_pp2t7")
-animation = &"idle"
+animation = &"run"
 metadata/_edit_lock_ = true
 
 [node name="player_collision_shape" type="CollisionShape2D" parent="." unique_id=2141940819]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_f62if")
+
+[node name="stuck_check" type="Area2D" parent="." unique_id=1914429949]
+collision_mask = 2
+
+[node name="stuck_collision" type="CollisionShape2D" parent="stuck_check" unique_id=748257071]
+shape = SubResource("SegmentShape2D_h17s1")
+debug_color = Color(0.9641985, 0, 0.4970621, 0.41960785)
+
+[node name="reg_sounds" parent="." unique_id=1938451905 instance=ExtResource("11_je7p5")]
+bus = &"sfx_player"
+sound_effects = Dictionary[String, AudioStream]({
+"footstep": ExtResource("12_ugbui"),
+"jump": ExtResource("12_fm80t")
+})
+
+[node name="dash_sound" parent="." unique_id=1616290249 instance=ExtResource("11_je7p5")]
+volume_db = -14.0
+bus = &"sfx_dash"
+sound_effects = Dictionary[String, AudioStream]({
+"dash": ExtResource("14_ugbui")
+})
+
+[node name="death_sounds" parent="." unique_id=484297852 instance=ExtResource("11_je7p5")]
+volume_db = 9.256
+bus = &"sfx_player"
+sound_effects = Dictionary[String, AudioStream]({
+"algae": ExtResource("15_fcs02")
+})
+
+[connection signal="body_entered" from="stuck_check" to="." method="_on_stuck_check_body_entered"]

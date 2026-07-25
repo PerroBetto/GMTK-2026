@@ -4,21 +4,37 @@
 [ext_resource type="Script" uid="uid://dylk7ooh0ygtb" path="res://scripts/collectible/refill/boble_emitter.gd" id="2_3f7yg"]
 [ext_resource type="PackedScene" uid="uid://namfwrpdymvn" path="res://scenes/game_camera.tscn" id="2_7frqy"]
 [ext_resource type="PackedScene" uid="uid://dmcf7wwvtofki" path="res://scenes/player/player.tscn" id="2_80xwf"]
+[ext_resource type="Script" uid="uid://dhoo0qcfc0nsk" path="res://scripts/items/swing_emitter.gd" id="3_qtg2i"]
 [ext_resource type="PackedScene" uid="uid://bmmw76b27dfll" path="res://scenes/tiles/elevator_grate.tscn" id="5_3f7yg"]
+[ext_resource type="PackedScene" uid="uid://dnajxp4x8u3q5" path="res://scenes/items/machete.tscn" id="6_2tll8"]
 [ext_resource type="PackedScene" uid="uid://bcqtxfi2v4xi" path="res://scenes/ui/interface.tscn" id="6_kmpbr"]
 [ext_resource type="PackedScene" uid="uid://sfc3pdmipkyf" path="res://scenes/countdown/countdown.tscn" id="7_lnxay"]
 [ext_resource type="PackedScene" uid="uid://c7ujms82ql1y5" path="res://scenes/tiles/algae_control.tscn" id="8_3f7yg"]
+[ext_resource type="Script" uid="uid://dbgtsp0a3re16" path="res://scenes/swing_emit.gd" id="11_d3x4s"]
+[ext_resource type="AudioStream" uid="uid://cjkbhnujtxkrq" path="res://assets/music/main_theme.wav" id="12_d3x4s"]
+[ext_resource type="Script" uid="uid://bvvfaim3wcfvw" path="res://scripts/music.gd" id="13_1nhky"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="14_0royf"]
+[ext_resource type="AudioStream" uid="uid://br8mxbhqlsmkr" path="res://assets/sounds/countdown_sounds/warning_low.mp3" id="15_7wisq"]
 
-[sub_resource type="Resource" id="Resource_gur51"]
+[sub_resource type="Resource" id="Resource_myedd"]
 script = ExtResource("2_3f7yg")
 metadata/_custom_type_script = "uid://dylk7ooh0ygtb"
 
-[node name="test_room" type="Node" unique_id=647127963 node_paths=PackedStringArray("player", "countdown", "interface")]
+[sub_resource type="Resource" id="Resource_d3x4s"]
+script = ExtResource("3_qtg2i")
+direction_to_throw = Vector2(1, -1)
+metadata/_custom_type_script = "uid://dhoo0qcfc0nsk"
+
+[node name="test_room" type="Node" unique_id=647127963 node_paths=PackedStringArray("player", "countdown", "interface", "algae_control", "sfx_countdown", "music_player", "swing_emitter")]
 script = ExtResource("1_gninp")
 player = NodePath("player_body")
 countdown = NodePath("countdown")
 interface = NodePath("interface")
-emitter = SubResource("Resource_gur51")
+algae_control = NodePath("world/algae_control")
+sfx_countdown = NodePath("countdown_sounds")
+music_player = NodePath("Music")
+boble_emitter = SubResource("Resource_myedd")
+swing_emitter = NodePath("world/swing_emit")
 
 [node name="game_camera" parent="." unique_id=848304315 instance=ExtResource("2_7frqy")]
 
@@ -27,16 +43,45 @@ metadata/_edit_lock_ = true
 
 [node name="player_body" parent="." unique_id=1811371285 instance=ExtResource("2_80xwf")]
 position = Vector2(352, 336)
-friction = 0.2
-max_coyote = 5.0
+
+[node name="machete" parent="player_body" unique_id=987875023 instance=ExtResource("6_2tll8")]
 
 [node name="countdown" parent="." unique_id=2021780537 instance=ExtResource("7_lnxay")]
 
 [node name="world" type="Node" parent="." unique_id=2059035503]
 
+[node name="elevator_grate" parent="world" unique_id=1270786722 instance=ExtResource("5_3f7yg")]
+tile_map_data = PackedByteArray("AAATAAsAAAAAAAAAAAASAAsAAAAAAAAAAAARAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAADAAsAAAAAAAAAAAACAAsAAAAAAAAAAAABAAsAAAAAAAAAAAAAAAsAAAAAAAAAAAAPAAkAAAABAAAAAAAOAAkAAAABAAAAAAANAAkAAAABAAAAAAAMAAkAAAABAAAAAAALAAkAAAABAAAAAAAKAAkAAAABAAAAAAAJAAkAAAABAAAAAAAIAAkAAAABAAAAAAAHAAkAAAABAAAAAAAGAAkAAAABAAAAAAAFAAkAAAABAAAAAAAEAAkAAAABAAAAAAAMAAcAAAABAAAAAAALAAcAAAABAAAAAAAKAAcAAAABAAAAAAAJAAcAAAABAAAAAAAIAAcAAAABAAAAAAAHAAcAAAABAAAAAAD//wsAAAAAAAAAAAD+/wsAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAA=")
+
 [node name="algae_control" parent="world" unique_id=138732707 instance=ExtResource("8_3f7yg")]
 
-[node name="elevator_grate" parent="world" unique_id=1270786722 instance=ExtResource("5_3f7yg")]
-tile_map_data = PackedByteArray("AAATAAsAAAAAAAAAAAASAAsAAAAAAAAAAAARAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAADAAsAAAAAAAAAAAACAAsAAAAAAAAAAAABAAsAAAAAAAAAAAAAAAsAAAAAAAAAAAAPAAkAAAABAAAAAAAOAAkAAAABAAAAAAANAAkAAAABAAAAAAAMAAkAAAABAAAAAAALAAkAAAABAAAAAAAKAAkAAAABAAAAAAAJAAkAAAABAAAAAAAIAAkAAAABAAAAAAAHAAkAAAABAAAAAAAGAAkAAAABAAAAAAAFAAkAAAABAAAAAAAEAAkAAAABAAAAAAAMAAcAAAABAAAAAAALAAcAAAABAAAAAAAKAAcAAAABAAAAAAAJAAcAAAABAAAAAAAIAAcAAAABAAAAAAAHAAcAAAABAAAAAAA=")
+[node name="swing_emit" type="Node2D" parent="world" unique_id=357965614]
+position = Vector2(-16, 46)
+script = ExtResource("11_d3x4s")
+swing_emitter = SubResource("Resource_d3x4s")
+max_time = 12.0
 
+[node name="swing_timer" type="Timer" parent="world/swing_emit" unique_id=302456920]
+wait_time = 12.5
+autostart = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1258311653]
+stream = ExtResource("12_d3x4s")
+autoplay = true
+bus = &"music"
+script = ExtResource("13_1nhky")
+
+[node name="countdown_sounds" parent="." unique_id=1938451905 instance=ExtResource("14_0royf")]
+volume_db = -15.0
+bus = &"sfx_countdown"
+sound_effects = Dictionary[String, AudioStream]({
+"warning": ExtResource("15_7wisq")
+})
+
+[connection signal="action_a" from="player_body" to="player_body/machete" method="_on_player_body_action_a"]
+[connection signal="damage" from="player_body" to="." method="_on_player_body_damage"]
+[connection signal="orient_shift" from="player_body" to="player_body/machete" method="_on_player_body_orient_shift"]
 [connection signal="timeout" from="countdown" to="." method="_on_countdown_timeout"]
+[connection signal="swing_collect" from="world/swing_emit" to="." method="_on_swing_emit_swing_collect"]
+[connection signal="timeout" from="world/swing_emit/swing_timer" to="world/swing_emit" method="_on_swing_timer_timeout"]
+[connection signal="finished" from="Music" to="Music" method="_on_finished"]
