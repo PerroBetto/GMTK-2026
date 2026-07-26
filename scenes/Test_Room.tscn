@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://dylk7ooh0ygtb" path="res://scripts/collectible/refill/boble_emitter.gd" id="2_3f7yg"]
 [ext_resource type="PackedScene" uid="uid://namfwrpdymvn" path="res://scenes/game_camera.tscn" id="2_7frqy"]
 [ext_resource type="PackedScene" uid="uid://dmcf7wwvtofki" path="res://scenes/player/player.tscn" id="2_80xwf"]
+[ext_resource type="Texture2D" uid="uid://bqk0tedjuog5q" path="res://assets/graphics/particles/rain.png" id="3_7dbtv"]
 [ext_resource type="Script" uid="uid://dhoo0qcfc0nsk" path="res://scripts/items/swing_emitter.gd" id="3_qtg2i"]
+[ext_resource type="PackedScene" uid="uid://dgo3l2xkkaw3e" path="res://scenes/tiles/line.tscn" id="3_s2xcb"]
+[ext_resource type="Script" uid="uid://b2auc0fbtermh" path="res://scripts/game_camera.gd" id="4_0r3ax"]
 [ext_resource type="PackedScene" uid="uid://bmmw76b27dfll" path="res://scenes/tiles/elevator_grate.tscn" id="5_3f7yg"]
 [ext_resource type="PackedScene" uid="uid://dnajxp4x8u3q5" path="res://scenes/items/machete.tscn" id="6_2tll8"]
 [ext_resource type="PackedScene" uid="uid://bcqtxfi2v4xi" path="res://scenes/ui/interface.tscn" id="6_kmpbr"]
@@ -15,18 +18,31 @@
 [ext_resource type="AudioStream" uid="uid://cjkbhnujtxkrq" path="res://assets/music/main_theme.wav" id="12_d3x4s"]
 [ext_resource type="Script" uid="uid://bvvfaim3wcfvw" path="res://scripts/music.gd" id="13_1nhky"]
 [ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="14_0royf"]
-[ext_resource type="AudioStream" uid="uid://br8mxbhqlsmkr" path="res://assets/sounds/countdown_sounds/warning_low.mp3" id="15_7wisq"]
+[ext_resource type="AudioStream" uid="uid://ckbxaki082e4k" path="res://assets/sounds/countdown_sounds/warning_low.wav" id="15_8gwi2"]
+[ext_resource type="AudioStream" uid="uid://p5bekcvr5rtd" path="res://assets/sounds/player_sounds/hit_tick.wav" id="16_8gwi2"]
+[ext_resource type="AudioStream" uid="uid://b0kqmywe6idjh" path="res://assets/sounds/collectible_sounds/refill.wav" id="18_svaw5"]
 
 [sub_resource type="Resource" id="Resource_myedd"]
 script = ExtResource("2_3f7yg")
 metadata/_custom_type_script = "uid://dylk7ooh0ygtb"
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pp2t7"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(600, 1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+initial_velocity_min = 45.219997
+initial_velocity_max = 45.219997
+gravity = Vector3(0, 9.8, 0)
 
 [sub_resource type="Resource" id="Resource_d3x4s"]
 script = ExtResource("3_qtg2i")
 direction_to_throw = Vector2(1, -1)
 metadata/_custom_type_script = "uid://dhoo0qcfc0nsk"
 
-[node name="test_room" type="Node" unique_id=647127963 node_paths=PackedStringArray("player", "countdown", "interface", "algae_control", "sfx_countdown", "music_player", "swing_emitter", "enemy_spawner")]
+[node name="test_room" type="Node" unique_id=647127963 node_paths=PackedStringArray("player", "countdown", "interface", "algae_control", "sfx_countdown", "music_player", "other_sfx", "swing_emitter", "enemy_spawner")]
 script = ExtResource("1_gninp")
 player = NodePath("player_body")
 countdown = NodePath("countdown")
@@ -34,15 +50,38 @@ interface = NodePath("interface")
 algae_control = NodePath("world/algae_control")
 sfx_countdown = NodePath("countdown_sounds")
 music_player = NodePath("Music")
+other_sfx = NodePath("other_sfx")
 boble_emitter = SubResource("Resource_myedd")
 swing_emitter = NodePath("world/swing_emit")
 enemy_spawner = NodePath("world/enemy_spawner")
 
+[node name="rain" type="Node2D" parent="." unique_id=1992484922]
+
+[node name="rain_particles" type="GPUParticles2D" parent="rain" unique_id=1689563507]
+position = Vector2(384, -48)
+amount = 50
+texture = ExtResource("3_7dbtv")
+lifetime = 10.0
+speed_scale = 3.0
+process_material = SubResource("ParticleProcessMaterial_pp2t7")
+
+[node name="line" parent="." unique_id=1841822991 instance=ExtResource("3_s2xcb")]
+modulate = Color(0.51462185, 0.51462185, 0.51462185, 1)
+position = Vector2(8, 0)
+
+[node name="line2" parent="." unique_id=1459560132 instance=ExtResource("3_s2xcb")]
+modulate = Color(0.5137255, 0.5137255, 0.5137255, 1)
+position = Vector2(632, 0)
+
 [node name="game_camera" parent="." unique_id=848304315 instance=ExtResource("2_7frqy")]
+script = ExtResource("4_0r3ax")
+shake_strength_max = 5.0
+metadata/_edit_lock_ = true
 
 [node name="player_body" parent="." unique_id=1811371285 instance=ExtResource("2_80xwf")]
 position = Vector2(318, 208)
 available_swings = 1
+metadata/_edit_lock_ = true
 
 [node name="machete" parent="player_body" unique_id=987875023 instance=ExtResource("6_2tll8")]
 
@@ -56,10 +95,9 @@ tile_map_data = PackedByteArray("AAATAAsAAAAAAAAAAAASAAsAAAAAAAAAAAARAAsAAAAAAAA
 [node name="algae_control" parent="world" unique_id=138732707 instance=ExtResource("8_3f7yg")]
 
 [node name="swing_emit" type="Node2D" parent="world" unique_id=357965614]
-position = Vector2(-16, 46)
+position = Vector2(-16, 48)
 script = ExtResource("11_d3x4s")
 swing_emitter = SubResource("Resource_d3x4s")
-max_time = 12.0
 
 [node name="swing_timer" type="Timer" parent="world/swing_emit" unique_id=302456920]
 wait_time = 12.5
@@ -78,7 +116,16 @@ script = ExtResource("13_1nhky")
 volume_db = -15.0
 bus = &"sfx_countdown"
 sound_effects = Dictionary[String, AudioStream]({
-"warning": ExtResource("15_7wisq")
+"warning": ExtResource("15_8gwi2")
+})
+
+[node name="other_sfx" parent="." unique_id=1720128070 instance=ExtResource("14_0royf")]
+volume_db = -9.723
+pitch_scale = 1.95
+bus = &"sfx_player"
+sound_effects = Dictionary[String, AudioStream]({
+"collect": ExtResource("18_svaw5"),
+"damage": ExtResource("16_8gwi2")
 })
 
 [node name="interface" parent="." unique_id=1256215084 instance=ExtResource("6_kmpbr")]
@@ -86,6 +133,7 @@ metadata/_edit_lock_ = true
 
 [connection signal="action_a" from="player_body" to="player_body/machete" method="_on_player_body_action_a"]
 [connection signal="damage" from="player_body" to="." method="_on_player_body_damage"]
+[connection signal="damage" from="player_body" to="game_camera" method="_on_player_body_damage"]
 [connection signal="orient_shift" from="player_body" to="player_body/machete" method="_on_player_body_orient_shift"]
 [connection signal="hit" from="player_body/machete" to="." method="_on_machete_hit"]
 [connection signal="hit" from="player_body/machete" to="player_body" method="_on_machete_hit"]

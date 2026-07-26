@@ -15,6 +15,9 @@ resource_name = "Reverb"
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_cenje"]
 resource_name = "Reverb"
 
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_dqt2m"]
+resource_name = "Reverb"
+
 [resource]
 bus/1/name = &"sfx_player"
 bus/1/solo = false
@@ -56,9 +59,17 @@ bus/5/volume_db = -8.009033
 bus/5/send = &"Master"
 bus/5/effect/0/effect = SubResource("AudioEffectReverb_cenje")
 bus/5/effect/0/enabled = true
-bus/6/name = &"music"
+bus/6/name = &"sfx_bird"
 bus/6/solo = false
 bus/6/mute = false
 bus/6/bypass_fx = false
-bus/6/volume_db = -11.957565
+bus/6/volume_db = 0.0
 bus/6/send = &"Master"
+bus/6/effect/0/effect = SubResource("AudioEffectReverb_dqt2m")
+bus/6/effect/0/enabled = true
+bus/7/name = &"music"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = -11.957565
+bus/7/send = &"Master"

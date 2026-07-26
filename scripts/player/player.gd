@@ -10,6 +10,8 @@ signal damage
 @onready var sounds: AudioStreamPlayer = $reg_sounds
 @onready var dash_sound: AudioStreamPlayer = $dash_sound
 @onready var death_sounds: AudioStreamPlayer = $death_sounds
+@onready var dash_particles: GPUParticles2D = $dash_particles
+@onready var particles: GPUParticles2D = $particles
 
 var previous_frame: int
 
@@ -72,6 +74,16 @@ func _physics_process(delta: float):
 	# check invincibility
 	if inv_timer > 0:
 		inv_timer -= 1
+
+	if can_dash and dashing:
+		dash_particles.restart()
+		dash_particles.emitting = true
+	elif can_dash:
+		particles.emitting = true
+		dash_particles.emitting = false
+	else:
+		particles.emitting = false
+		dash_particles.emitting = false
 
 func player_move(delta: float):
 	"""

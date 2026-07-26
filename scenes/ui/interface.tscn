@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bw4pa873llbqd" path="res://scripts/ui/interface.gd" id="1_vexwb"]
 [ext_resource type="FontFile" uid="uid://bgl7yrg6bhrtx" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="3_p2ypj"]
 [ext_resource type="Texture2D" uid="uid://btyflsewxhfke" path="res://assets/graphics/items/machete.png" id="4_p2ypj"]
+[ext_resource type="Texture2D" uid="uid://t4ufnyrq34t4" path="res://assets/graphics/particles/sparkle.png" id="5_7q06a"]
 [ext_resource type="FontFile" uid="uid://bp1x550y35840" path="res://assets/fonts/Perfect DOS VGA 437.ttf" id="5_w3v0r"]
 [ext_resource type="PackedScene" uid="uid://cd6v7b1sgy4h8" path="res://scenes/ui/score_time.tscn" id="6_ivwlv"]
 [ext_resource type="PackedScene" uid="uid://8mgbmlh01fij" path="res://scenes/ui/gameover.tscn" id="7_erumi"]
@@ -13,10 +14,30 @@ font = ExtResource("3_p2ypj")
 outline_size = 3
 outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gt0ke"]
+lifetime_randomness = 0.56
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(22, 20, 0)
+angle_min = 74.20001
+angle_max = 284.30002
+direction = Vector3(0, -1, 0)
+flatness = 0.361
+initial_velocity_min = 5.65
+initial_velocity_max = 23.1
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 1.7199978
+linear_accel_max = 2.5799978
+
 [sub_resource type="LabelSettings" id="LabelSettings_gur51"]
 font = ExtResource("5_w3v0r")
 outline_size = 3
 outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f62if"]
+line_spacing = 0.5
+font = ExtResource("3_p2ypj")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
 
 [node name="interface" type="Control" unique_id=1256215084]
 layout_mode = 3
@@ -59,6 +80,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("4_p2ypj")
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="swings/texture" unique_id=1585342525]
+amount = 3
+texture = ExtResource("5_7q06a")
+process_material = SubResource("ParticleProcessMaterial_gt0ke")
+
 [node name="key" type="Label" parent="swings" unique_id=668727994]
 layout_mode = 1
 anchors_preset = 2
@@ -89,5 +115,21 @@ offset_right = 40.0
 offset_bottom = 40.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="dash_label" type="Label" parent="." unique_id=604550507]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 99.0
+offset_right = 40.0
+offset_bottom = 122.0
+grow_horizontal = 2
+text = "dash"
+label_settings = SubResource("LabelSettings_f62if")
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [connection signal="restart" from="gameover" to="." method="_on_gameover_restart"]

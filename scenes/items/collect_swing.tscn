@@ -2,10 +2,27 @@
 
 [ext_resource type="Script" uid="uid://0fyuc0fonnha" path="res://scripts/items/collect_swing.gd" id="1_e8vwa"]
 [ext_resource type="Texture2D" uid="uid://c47rnyn5neggj" path="res://assets/graphics/items/swing_collect.png" id="1_j632g"]
+[ext_resource type="Texture2D" uid="uid://t4ufnyrq34t4" path="res://assets/graphics/particles/sparkle.png" id="3_2yurs"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="4_2jkcx"]
+[ext_resource type="AudioStream" uid="uid://b0kqmywe6idjh" path="res://assets/sounds/collectible_sounds/refill.wav" id="5_sbhj0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp2t7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j632g"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pp2t7"]
+lifetime_randomness = 0.56
+particle_flag_disable_z = true
+angle_min = 74.20001
+angle_max = 284.30002
+direction = Vector3(0, -1, 0)
+spread = 85.0
+flatness = 0.361
+initial_velocity_min = 5.65
+initial_velocity_max = 23.1
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 1.7199978
+linear_accel_max = 2.5799978
 
 [node name="collect_swing" type="RigidBody2D" unique_id=363960224]
 collision_layer = 4
@@ -27,5 +44,17 @@ collision_layer = 4
 [node name="detection_collide" type="CollisionShape2D" parent="collect_detect" unique_id=928066995]
 shape = SubResource("RectangleShape2D_j632g")
 debug_color = Color(0.561871, 0.554082, 0.22639439, 0.41960785)
+
+[node name="sparkles" type="GPUParticles2D" parent="." unique_id=303567607]
+amount = 4
+texture = ExtResource("3_2yurs")
+process_material = SubResource("ParticleProcessMaterial_pp2t7")
+
+[node name="collect_sound" parent="." unique_id=1938451905 instance=ExtResource("4_2jkcx")]
+pitch_scale = 2.78
+bus = &"sfx_items"
+sound_effects = Dictionary[String, AudioStream]({
+"collect": ExtResource("5_sbhj0")
+})
 
 [connection signal="body_entered" from="collect_detect" to="." method="_on_collect_detect_body_entered"]

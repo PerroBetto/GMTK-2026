@@ -6,6 +6,7 @@ extends Node
 @export var algae_control: Node
 @export var sfx_countdown: AudioStreamPlayer
 @export var music_player: AudioStreamPlayer
+@export var other_sfx: AudioStreamPlayer
 
 # bobble emitter
 @export var boble_emitter: Resource
@@ -55,8 +56,10 @@ func _process(_delta):
 	if countdown.time_left <= 10 and not sfx_countdown.playing:
 		sfx_countdown.call("play_sound", "warning")
 		music_player.volume_db = -15
+		interface.call("update_state", 1)
 	elif countdown.time_left > 10:
 		sfx_countdown.stop()
+		interface.call("update_state", 0)
 		music_player.volume_db = 0
 
 # called every frame.
@@ -96,6 +99,9 @@ func interface_update() -> void:
 
 	interface.call("update_time", total_time)
 
+	# update can dash
+	interface.call("update_can_dash", player.call("get_can_dash"))
+
 func player_update() -> void:
 	# check if the player can dash
 	if (countdown.time_left > countdown.max_tank_life):
@@ -121,6 +127,7 @@ func boble_collected(time_value: float):
 
 func _on_player_body_damage(damage: float):
 	countdown.call("update_timer", -damage)
+	other_sfx.call("play_sound", "damage")
 
 # game over
 func _on_countdown_timeout():
@@ -132,6 +139,7 @@ func _on_countdown_timeout():
 func _on_swing_emit_swing_collect():
 	# add to player swings
 	player.call("add_swing")
+	other_sfx.call("play_sound", "collect")
 
 
 func _on_machete_hit(score: int):

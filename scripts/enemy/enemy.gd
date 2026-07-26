@@ -2,6 +2,7 @@ class_name Enemy
 extends Area2D
 
 @onready var sprite: AnimatedSprite2D = $enemy_sprite
+@onready var sounds: AudioStreamPlayer = $bird_sounds
 
 @export var edge_bounds: Array[int] = [16, 624]
 @export var swoop_duration: float = 3
@@ -11,7 +12,7 @@ extends Area2D
 var direction_facing: bool = false  # false = right, true = left
 var velocity_y: float = 0.0
 
-enum states { FIND, SWOOP }
+enum states { FIND, SWOOP, DEAD}
 var state: int
 
 var tween
@@ -30,6 +31,8 @@ func _process(delta):
 		go_to_player(delta)
 	elif state == states.SWOOP and not tween.is_running():
 		state = states.FIND
+	elif state == states.DEAD and not sounds.playing:
+		call_deferred("queue_free")
 
 func swoop() -> void:
 	"""
@@ -57,9 +60,14 @@ func swoop() -> void:
 	direction_facing = not direction_facing
 
 	tween.tween_property(self, "position", next_position, swoop_duration)
+	sounds.call("play_sound", "attack_2")
 
 func destroy() -> void:
-	queue_free()
+	state = states.DEAD
+	if tween:
+		tween.kill()
+	position = Vector2(-16, -16)
+	sounds.call("play_sound", "death")
 
 func go_to_player(delta: float) -> void:
 	"""

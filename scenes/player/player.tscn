@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://xqgtauiuhmp1" path="res://scripts/player/player.gd" id="1_qek5x"]
 [ext_resource type="Texture2D" uid="uid://dpe4bmpn7h88r" path="res://assets/graphics/player/player1.png" id="2_75vfm"]
 [ext_resource type="Texture2D" uid="uid://uw71hd73isrd" path="res://assets/graphics/player/bubble_tank1.png" id="2_h17s1"]
+[ext_resource type="Texture2D" uid="uid://3lw2ubtw5gq6" path="res://assets/graphics/particles/dash_particle.png" id="2_myrg7"]
 [ext_resource type="Texture2D" uid="uid://cj87uqgq3xu7a" path="res://assets/graphics/player/player6.png" id="3_0owmy"]
 [ext_resource type="Texture2D" uid="uid://ddnporun3ncqy" path="res://assets/graphics/player/bubble_tank2.png" id="3_je7p5"]
 [ext_resource type="Texture2D" uid="uid://b4ucid2bh4dis" path="res://assets/graphics/player/bubble_tank3.png" id="4_fm80t"]
@@ -15,6 +16,15 @@
 [ext_resource type="AudioStream" uid="uid://biu1xdicflhua" path="res://assets/sounds/player_sounds/footstep.wav" id="12_ugbui"]
 [ext_resource type="AudioStream" uid="uid://ddww3m4tp5hp1" path="res://assets/sounds/player_sounds/dash.wav" id="14_ugbui"]
 [ext_resource type="AudioStream" uid="uid://b8q0qti34a2oa" path="res://assets/sounds/player_sounds/death_by_algae.wav" id="15_fcs02"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gur51"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 13.71
+initial_velocity_max = 22.89
+angular_velocity_min = -188.50002
+angular_velocity_max = 250.28998
+gravity = Vector3(0, 0, 0)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_gur51"]
 animations = [{
@@ -78,6 +88,17 @@ size = Vector2(14, 30)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_h17s1"]
 a = Vector2(0, -8)
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pp2t7"]
+lifetime_randomness = 0.71
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 8, 1)
+angle_min = -420.3
+angle_max = 321.40002
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_max = 60.699997
+gravity = Vector3(0, 0, 0)
+
 [node name="player_body" type="CharacterBody2D" unique_id=1811371285]
 editor_description = "Player of the game."
 collision_mask = 2
@@ -86,6 +107,12 @@ jump_height = 480
 friction = 0.2
 max_coyote = 5.0
 max_dash_time = 5
+metadata/_edit_group_ = true
+
+[node name="particles" type="GPUParticles2D" parent="." unique_id=1656440249]
+amount = 3
+texture = ExtResource("2_myrg7")
+process_material = SubResource("ParticleProcessMaterial_gur51")
 
 [node name="bubble_sprite" type="AnimatedSprite2D" parent="." unique_id=905523891]
 position = Vector2(-6, 2)
@@ -93,7 +120,7 @@ sprite_frames = SubResource("SpriteFrames_gur51")
 
 [node name="player_anim_sprite" type="AnimatedSprite2D" parent="." unique_id=917298132]
 sprite_frames = SubResource("SpriteFrames_pp2t7")
-animation = &"run"
+animation = &"idle"
 metadata/_edit_lock_ = true
 
 [node name="player_collision_shape" type="CollisionShape2D" parent="." unique_id=2141940819]
@@ -127,6 +154,14 @@ bus = &"sfx_player"
 sound_effects = Dictionary[String, AudioStream]({
 "algae": ExtResource("15_fcs02")
 })
+
+[node name="dash_particles" type="GPUParticles2D" parent="." unique_id=453358538]
+emitting = false
+amount = 20
+texture = ExtResource("2_myrg7")
+lifetime = 0.6
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_pp2t7")
 
 [connection signal="area_entered" from="stuck_check" to="." method="_on_stuck_check_area_entered"]
 [connection signal="body_entered" from="stuck_check" to="." method="_on_stuck_check_body_entered"]

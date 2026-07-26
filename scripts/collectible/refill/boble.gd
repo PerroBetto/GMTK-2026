@@ -27,7 +27,7 @@ func _process(delta):
 			call_deferred("queue_free")
 
 # detect when the player collects this node
-func _on_body_entered(body: Node2D):
+func _on_body_entered(_body: Node2D):
 	if state == states.DEAD:
 		return
 	boble_collected.emit(value)

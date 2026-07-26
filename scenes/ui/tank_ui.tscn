@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://bylx0o2tf8jrr"]
 
 [ext_resource type="Texture2D" uid="uid://dnvhm4jtlmku" path="res://assets/graphics/ui/tank_ui1.png" id="1_bwn2y"]
+[ext_resource type="Shader" uid="uid://c2lgw4dgh88rv" path="res://shaders/first_shader.gdshader" id="1_io8cl"]
 [ext_resource type="Texture2D" uid="uid://ck513fhcvcotw" path="res://assets/graphics/ui/tank_ui2.png" id="2_b38wg"]
 [ext_resource type="Texture2D" uid="uid://cuwhjdcpwf2vf" path="res://assets/graphics/ui/tank_ui3.png" id="3_io8cl"]
 [ext_resource type="FontFile" uid="uid://bgl7yrg6bhrtx" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="4_b38wg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_io8cl"]
+shader = ExtResource("1_io8cl")
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_gxf21"]
 frames = 3
@@ -27,6 +31,7 @@ outline_size = 2
 outline_color = Color(0, 0, 0, 1)
 
 [node name="tank_ui" type="Control" unique_id=1331088479]
+material = SubResource("ShaderMaterial_io8cl")
 layout_mode = 3
 anchors_preset = 0
 metadata/_edit_group_ = true

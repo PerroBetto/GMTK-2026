@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://cfrn78pi4rf14" path="res://scripts/enemy/enemy.gd" id="1_40wdo"]
 [ext_resource type="Texture2D" uid="uid://c0eopyhjrywhu" path="res://assets/graphics/enemy/enemy_1.png" id="1_a3pup"]
 [ext_resource type="Texture2D" uid="uid://cbqk5bydpttvc" path="res://assets/graphics/enemy/enemy_2.png" id="2_40wdo"]
+[ext_resource type="PackedScene" uid="uid://csqjv1aef0ejl" path="res://scenes/sounds.tscn" id="4_cwlon"]
+[ext_resource type="AudioStream" uid="uid://c1sm105h46ab6" path="res://assets/sounds/enemy_sounds/birdsound1.wav" id="5_nbhyu"]
+[ext_resource type="AudioStream" uid="uid://l1fr3nhi13a" path="res://assets/sounds/enemy_sounds/birdsound2.wav" id="6_13gj6"]
+[ext_resource type="AudioStream" uid="uid://br3h5h2o53e3u" path="res://assets/sounds/enemy_sounds/birddeath.wav" id="7_nbhyu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_pp2t7"]
 animations = [{
@@ -19,7 +23,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp2t7"]
-size = Vector2(6, 16)
+size = Vector2(10, 18)
 
 [node name="enemy" type="Area2D" unique_id=1886277064]
 collision_layer = 16
@@ -32,12 +36,21 @@ animation = &"flying"
 frame_progress = 0.06680386
 
 [node name="enemy_collide" type="CollisionShape2D" parent="." unique_id=1290208151]
-position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_pp2t7")
 debug_color = Color(0.9584684, 1.2513996e-06, 0.52961963, 0.41960785)
 
 [node name="next_swoop" type="Timer" parent="." unique_id=1426951711]
 wait_time = 5.0
 autostart = true
+
+[node name="bird_sounds" parent="." unique_id=1938451905 instance=ExtResource("4_cwlon")]
+volume_db = -22.2
+pitch_scale = 0.88
+bus = &"sfx_bird"
+sound_effects = Dictionary[String, AudioStream]({
+"attack": ExtResource("5_nbhyu"),
+"attack_2": ExtResource("6_13gj6"),
+"death": ExtResource("7_nbhyu")
+})
 
 [connection signal="timeout" from="next_swoop" to="." method="_on_next_swoop_timeout"]

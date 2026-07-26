@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dgo3l2xkkaw3e"]
+
+[ext_resource type="Texture2D" uid="uid://vy75ob8dcr78" path="res://assets/graphics/tiles/line.png" id="1_52ha4"]
+[ext_resource type="Script" uid="uid://b3c77d3yb6mv8" path="res://scripts/tiles/line.gd" id="1_uxet3"]
+
+[node name="line" type="Node2D" unique_id=1841822991]
+script = ExtResource("1_uxet3")
+line_speed = 30
+
+[node name="line_sprite_1" type="Sprite2D" parent="." unique_id=1922636440]
+texture = ExtResource("1_52ha4")
+
+[node name="line_sprite_2" type="Sprite2D" parent="." unique_id=344434272]
+position = Vector2(0, 384)
+texture = ExtResource("1_52ha4")
