@@ -113,7 +113,7 @@ bus = &"music"
 script = ExtResource("13_1nhky")
 
 [node name="countdown_sounds" parent="." unique_id=1938451905 instance=ExtResource("14_0royf")]
-volume_db = -15.0
+volume_db = -20.0
 bus = &"sfx_countdown"
 sound_effects = Dictionary[String, AudioStream]({
 "warning": ExtResource("15_8gwi2")
