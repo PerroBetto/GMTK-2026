@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://bus0exrdonwgt"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=4
 window/stretch/mode="viewport"
 
 [dotnet]

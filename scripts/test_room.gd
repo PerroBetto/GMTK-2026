@@ -62,6 +62,9 @@ func _process(_delta):
 		interface.call("update_state", 0)
 		music_player.volume_db = 0
 
+	if Input.is_action_just_pressed("ui_close_dialog"):
+		get_tree().quit()
+
 # called every frame.
 func debug_handle():
 	# check if we should show the debug menu
