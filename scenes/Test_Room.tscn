@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://ckbxaki082e4k" path="res://assets/sounds/countdown_sounds/warning_low.wav" id="15_8gwi2"]
 [ext_resource type="AudioStream" uid="uid://p5bekcvr5rtd" path="res://assets/sounds/player_sounds/hit_tick.wav" id="16_8gwi2"]
 [ext_resource type="AudioStream" uid="uid://b0kqmywe6idjh" path="res://assets/sounds/collectible_sounds/refill.wav" id="18_svaw5"]
+[ext_resource type="PackedScene" uid="uid://dd4f7ot0hgria" path="res://scenes/tiles/puddle.tscn" id="22_38p44"]
 
 [sub_resource type="Resource" id="Resource_myedd"]
 script = ExtResource("2_3f7yg")
@@ -130,6 +131,15 @@ sound_effects = Dictionary[String, AudioStream]({
 
 [node name="interface" parent="." unique_id=1256215084 instance=ExtResource("6_kmpbr")]
 metadata/_edit_lock_ = true
+
+[node name="puddle" parent="." unique_id=1711463012 instance=ExtResource("22_38p44")]
+position = Vector2(288, 336)
+
+[node name="puddle2" parent="." unique_id=1749226240 instance=ExtResource("22_38p44")]
+position = Vector2(400, 360)
+
+[node name="puddle3" parent="." unique_id=1586743378 instance=ExtResource("22_38p44")]
+position = Vector2(112, 360)
 
 [connection signal="action_a" from="player_body" to="player_body/machete" method="_on_player_body_action_a"]
 [connection signal="damage" from="player_body" to="." method="_on_player_body_damage"]

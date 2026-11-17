@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dd4f7ot0hgria"]
+
+[ext_resource type="Texture2D" uid="uid://d3m1o2e7shqt8" path="res://assets/graphics/collectible/refill/refill.png" id="1_3w63d"]
+[ext_resource type="Texture2D" uid="uid://ccg43lbdjn08t" path="res://assets/graphics/tiles/puddle.png" id="1_pxfve"]
+[ext_resource type="Shader" uid="uid://bn7l0ncg6fa5w" path="res://scenes/tiles/puddle.gdshader" id="1_xcdms"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_puodw"]
+width = 64
+height = 16
+normalize = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pxfve"]
+shader = ExtResource("1_xcdms")
+shader_parameter/split = 20.0
+shader_parameter/speed = 3.0
+shader_parameter/noise = SubResource("NoiseTexture2D_puodw")
+shader_parameter/dampen = 0.0
+shader_parameter/scale_y = 2.0
+shader_parameter/zoom_y = 1.0
+
+[node name="puddle" type="Node2D" unique_id=1711463012]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=745904697]
+visible = false
+position = Vector2(-1, -23)
+texture = ExtResource("1_3w63d")
+
+[node name="puddle_sprite" type="Sprite2D" parent="." unique_id=1089174548]
+z_index = 1
+material = SubResource("ShaderMaterial_pxfve")
+texture = ExtResource("1_pxfve")
+metadata/_edit_lock_ = true
