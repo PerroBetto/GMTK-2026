@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bqk0tedjuog5q" path="res://assets/graphics/particles/rain.png" id="3_7dbtv"]
 [ext_resource type="Script" uid="uid://dhoo0qcfc0nsk" path="res://scripts/items/swing_emitter.gd" id="3_qtg2i"]
 [ext_resource type="PackedScene" uid="uid://dgo3l2xkkaw3e" path="res://scenes/tiles/line.tscn" id="3_s2xcb"]
+[ext_resource type="PackedScene" uid="uid://4lr12ema0dww" path="res://scenes/tiles/rock.tscn" id="3_wp3pm"]
 [ext_resource type="Script" uid="uid://b2auc0fbtermh" path="res://scripts/game_camera.gd" id="4_0r3ax"]
 [ext_resource type="PackedScene" uid="uid://bmmw76b27dfll" path="res://scenes/tiles/elevator_grate.tscn" id="5_3f7yg"]
 [ext_resource type="PackedScene" uid="uid://dnajxp4x8u3q5" path="res://scenes/items/machete.tscn" id="6_2tll8"]
@@ -55,6 +56,11 @@ other_sfx = NodePath("other_sfx")
 boble_emitter = SubResource("Resource_myedd")
 swing_emitter = NodePath("world/swing_emit")
 enemy_spawner = NodePath("world/enemy_spawner")
+
+[node name="Decor" type="Node2D" parent="." unique_id=1680008765]
+
+[node name="rock" parent="Decor" unique_id=615865652 instance=ExtResource("3_wp3pm")]
+position = Vector2(558, 296)
 
 [node name="rain" type="Node2D" parent="." unique_id=1992484922]
 
