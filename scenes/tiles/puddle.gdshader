@@ -42,7 +42,7 @@ void fragment() {
 	vec2 n = texture(noise, uv).rg;
 	
 	float uv_height = (SCREEN_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.y);
-	vec2 reflection_uv = vec2(SCREEN_UV.x+ sin(TIME*speed + (SCREEN_UV.x*20.0))*.005, SCREEN_UV.y - (uv_height * UV.y * scale_y * zoom_y));
+	vec2 reflection_uv =  vec2(SCREEN_UV.x+ sin(TIME*speed + (SCREEN_UV.x*20.0))*.005, SCREEN_UV.y - (uv_height * UV.y * scale_y * zoom_y));
 	
 	vec4 reflection = texture(SCREEN, reflection_uv);
 	
