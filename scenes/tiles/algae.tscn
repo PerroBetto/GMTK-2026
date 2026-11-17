@@ -45,6 +45,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp2t7"]
 size = Vector2(16, 16)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_peayc"]
+polygon = PackedVector2Array(-5, -7, -5, -6, -6, -6, -6, -5, -7, -5, -7, 6, -6, 6, -6, 7, 6, 7, 6, 6, 7, 6, 7, -5, 6, -5, 6, -6, 5, -6, 5, -7)
+
 [node name="algae" type="StaticBody2D" unique_id=1674830324]
 collision_layer = 34
 script = ExtResource("1_grefi")
@@ -56,3 +59,6 @@ animation = &"growth"
 
 [node name="algae_collision" type="CollisionShape2D" parent="." unique_id=393026937]
 shape = SubResource("RectangleShape2D_pp2t7")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1142188682]
+occluder = SubResource("OccluderPolygon2D_peayc")

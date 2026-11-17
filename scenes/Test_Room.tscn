@@ -133,7 +133,16 @@ sound_effects = Dictionary[String, AudioStream]({
 metadata/_edit_lock_ = true
 
 [node name="puddle" parent="." unique_id=1711463012 instance=ExtResource("22_38p44")]
-position = Vector2(288, 336)
+position = Vector2(285, 360)
+
+[node name="puddle6" parent="." unique_id=703357053 instance=ExtResource("22_38p44")]
+position = Vector2(590, 360)
+
+[node name="puddle5" parent="." unique_id=1444011953 instance=ExtResource("22_38p44")]
+position = Vector2(13, 360)
+
+[node name="puddle4" parent="." unique_id=811219632 instance=ExtResource("22_38p44")]
+position = Vector2(242, 360)
 
 [node name="puddle2" parent="." unique_id=1749226240 instance=ExtResource("22_38p44")]
 position = Vector2(400, 360)
