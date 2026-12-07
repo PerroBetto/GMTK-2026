@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://c4gh1igx6kqdp"]
+
+[ext_resource type="Texture2D" uid="uid://cw5hgmwiqcjvg" path="res://assets/graphics/tiles/mountain.png" id="1_hsten"]
+[ext_resource type="Texture2D" uid="uid://24yhw3kv3sv6" path="res://assets/graphics/tiles/mountain_waterfall.png" id="3_b8gp2"]
+
+[sub_resource type="Shader" id="Shader_o8il3"]
+code = "shader_type canvas_item;
+render_mode blend_mix;
+
+uniform float speed;
+uniform float water_speed;
+uniform float wave_length;
+// screen textures
+uniform sampler2D SCREEN: hint_screen_texture;
+
+// noise to add some ripples
+uniform sampler2D noise: repeat_enable;
+
+uniform float scale_y;
+uniform float zoom_y;
+uniform float wave_power = .001;
+uniform float distort = 50.0;
+
+float waveInput(float input) {
+	return sin(TIME*speed + (input*distort))*wave_power;
+}
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+	//VERTEX.x += 10.0*sin(TIME + VERTEX.y/10.0);
+}
+
+void fragment() {
+	// Called for every pixel the material is visible on.
+	vec2 uv = UV;
+	uv.x -= .004*cos((-TIME * water_speed) + VERTEX.y/wave_length);
+	vec4 text = texture(TEXTURE, uv);
+	
+	vec2 n = texture(noise, uv).rg;
+	
+	float uv_height = (SCREEN_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.y);
+	vec2 reflection_uv =  vec2(SCREEN_UV.x+ waveInput(SCREEN_UV.x), (SCREEN_UV.y+waveInput(SCREEN_UV.y)) - (uv_height * UV.y * scale_y * zoom_y));
+	reflection_uv.x -= .004*cos((-TIME * water_speed) + VERTEX.y/wave_length);
+	
+	vec4 reflection = texture(SCREEN, reflection_uv);
+	
+	vec2 pixel = UV / TEXTURE_PIXEL_SIZE;
+	//pixel.y += floor(mod(pixel.x, 10.0)) * 10.0 * n.r;
+	pixel.y -= 5.0 * water_speed * TIME;
+	pixel.y += 10.0 *n.r;
+	pixel = mod(pixel, 30.0);
+	//pixel.y = pixel.y + sin(TIME);
+	
+	 //COLOR = vec4(uv, 1.0, 1.0);
+	COLOR = reflection * text - vec4(0.0, 0.0, 0.0, 0.2);
+	if (pixel.y < 6.0) {
+		COLOR = COLOR + vec4(1.0, 1.0, 1.0, 0.0);
+	}
+	//COLOR = COLOR * vec4(pixel.x, pixel.y, 1.0, 1.0);
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pp2t7"]
+frequency = 0.0439
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o8il3"]
+noise = SubResource("FastNoiseLite_pp2t7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xli0w"]
+shader = SubResource("Shader_o8il3")
+shader_parameter/speed = 4.95
+shader_parameter/water_speed = 10.415
+shader_parameter/wave_length = 8.625
+shader_parameter/noise = SubResource("NoiseTexture2D_o8il3")
+shader_parameter/scale_y = 0.0
+shader_parameter/zoom_y = 0.0
+shader_parameter/wave_power = 0.003
+shader_parameter/distort = 60.0
+
+[node name="mountain" type="Node2D" unique_id=1351691808]
+
+[node name="mount" type="Sprite2D" parent="." unique_id=336544087]
+z_index = -1
+texture = ExtResource("1_hsten")
+
+[node name="waterfall_front" type="Sprite2D" parent="." unique_id=1746363784]
+z_index = 1
+material = SubResource("ShaderMaterial_xli0w")
+texture = ExtResource("3_b8gp2")

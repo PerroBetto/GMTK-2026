@@ -2,35 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://fsaa135troc3" path="res://assets/graphics/tiles/Rock.png" id="1_64wtj"]
 [ext_resource type="Texture2D" uid="uid://buxr0xtulgbpr" path="res://assets/graphics/tiles/rock_waterfall.png" id="2_33prs"]
-[ext_resource type="Shader" uid="uid://cldukb43wi0o8" path="res://scenes/tiles/waterfall.gdshader" id="2_rvt2k"]
+[ext_resource type="Material" uid="uid://cx4fecgcbc1h2" path="res://shaders/waterfall_material.tres" id="2_wqxq1"]
 [ext_resource type="Texture2D" uid="uid://dpe4bmpn7h88r" path="res://assets/graphics/player/player1.png" id="4_rvt2k"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_tvtjk"]
-frequency = 0.0175
-offset = Vector3(-1000, 0, 0)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rvt2k"]
-noise = SubResource("FastNoiseLite_tvtjk")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wqxq1"]
-shader = ExtResource("2_rvt2k")
-shader_parameter/speed = 4.95
-shader_parameter/water_speed = 10.415
-shader_parameter/wave_length = 8.625
-shader_parameter/noise = SubResource("NoiseTexture2D_rvt2k")
-shader_parameter/scale_y = 0.0
-shader_parameter/zoom_y = 0.0
-shader_parameter/wave_power = 0.003
-shader_parameter/distort = 60.0
 
 [node name="rock" type="Node2D" unique_id=36212925]
 
 [node name="rock" type="Sprite2D" parent="." unique_id=615865652]
+z_index = -1
 texture = ExtResource("1_64wtj")
 
 [node name="waterfall" type="Sprite2D" parent="." unique_id=1790461813]
 z_index = 1
-material = SubResource("ShaderMaterial_wqxq1")
+material = ExtResource("2_wqxq1")
 texture = ExtResource("2_33prs")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1046971110]
