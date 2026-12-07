@@ -34,11 +34,23 @@ void fragment() {
 	
 	float uv_height = (SCREEN_PIXEL_SIZE.y / TEXTURE_PIXEL_SIZE.y);
 	vec2 reflection_uv =  vec2(SCREEN_UV.x+ waveInput(SCREEN_UV.x), (SCREEN_UV.y+waveInput(SCREEN_UV.y)) - (uv_height * UV.y * scale_y * zoom_y));
+	reflection_uv.x -= .004*cos((-TIME * water_speed) + VERTEX.y/wave_length);
 	
 	vec4 reflection = texture(SCREEN, reflection_uv);
 	
+	vec2 pixel = UV / TEXTURE_PIXEL_SIZE;
+	//pixel.y += floor(mod(pixel.x, 10.0)) * 10.0 * n.r;
+	pixel.y -= 5.0 * water_speed * TIME;
+	pixel.y += 10.0 *n.r;
+	pixel = mod(pixel, 30.0);
+	//pixel.y = pixel.y + sin(TIME);
+	
 	 //COLOR = vec4(uv, 1.0, 1.0);
 	COLOR = reflection * text - vec4(0.0, 0.0, 0.0, 0.2);
+	if (pixel.y < 6.0) {
+		COLOR = COLOR + vec4(1.0, 1.0, 1.0, 0.0);
+	}
+	//COLOR = COLOR * vec4(pixel.x, pixel.y, 1.0, 1.0);
 }
 
 //void light() {

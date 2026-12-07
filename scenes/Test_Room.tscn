@@ -86,9 +86,8 @@ shake_strength_max = 5.0
 metadata/_edit_lock_ = true
 
 [node name="player_body" parent="." unique_id=1811371285 instance=ExtResource("2_80xwf")]
-position = Vector2(318, 208)
+position = Vector2(322, 272)
 available_swings = 1
-metadata/_edit_lock_ = true
 
 [node name="machete" parent="player_body" unique_id=987875023 instance=ExtResource("6_2tll8")]
 
