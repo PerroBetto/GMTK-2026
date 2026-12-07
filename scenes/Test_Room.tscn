@@ -57,6 +57,9 @@ boble_emitter = SubResource("Resource_myedd")
 swing_emitter = NodePath("world/swing_emit")
 enemy_spawner = NodePath("world/enemy_spawner")
 
+[node name="interface" parent="." unique_id=1256215084 instance=ExtResource("6_kmpbr")]
+metadata/_edit_lock_ = true
+
 [node name="Decor" type="Node2D" parent="." unique_id=1680008765]
 
 [node name="rock" parent="Decor" unique_id=615865652 instance=ExtResource("3_wp3pm")]
@@ -134,14 +137,11 @@ sound_effects = Dictionary[String, AudioStream]({
 "damage": ExtResource("16_8gwi2")
 })
 
-[node name="interface" parent="." unique_id=1256215084 instance=ExtResource("6_kmpbr")]
-metadata/_edit_lock_ = true
-
 [node name="puddle" parent="." unique_id=1711463012 instance=ExtResource("22_38p44")]
 position = Vector2(285, 360)
 
 [node name="puddle6" parent="." unique_id=703357053 instance=ExtResource("22_38p44")]
-position = Vector2(590, 360)
+position = Vector2(535, 360)
 
 [node name="puddle5" parent="." unique_id=1444011953 instance=ExtResource("22_38p44")]
 position = Vector2(13, 360)
@@ -155,6 +155,7 @@ position = Vector2(400, 360)
 [node name="puddle3" parent="." unique_id=1586743378 instance=ExtResource("22_38p44")]
 position = Vector2(112, 360)
 
+[connection signal="restart_game" from="interface" to="." method="_on_interface_restart_game"]
 [connection signal="action_a" from="player_body" to="player_body/machete" method="_on_player_body_action_a"]
 [connection signal="damage" from="player_body" to="." method="_on_player_body_damage"]
 [connection signal="damage" from="player_body" to="game_camera" method="_on_player_body_damage"]
@@ -166,4 +167,3 @@ position = Vector2(112, 360)
 [connection signal="swing_collect" from="world/swing_emit" to="." method="_on_swing_emit_swing_collect"]
 [connection signal="timeout" from="world/swing_emit/swing_timer" to="world/swing_emit" method="_on_swing_timer_timeout"]
 [connection signal="finished" from="Music" to="Music" method="_on_finished"]
-[connection signal="restart_game" from="interface" to="." method="_on_interface_restart_game"]
