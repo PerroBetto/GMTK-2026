@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d3m1o2e7shqt8" path="res://assets/graphics/collectible/refill/refill.png" id="1_3w63d"]
 [ext_resource type="Texture2D" uid="uid://ccg43lbdjn08t" path="res://assets/graphics/tiles/puddle.png" id="1_pxfve"]
-[ext_resource type="Shader" uid="uid://bn7l0ncg6fa5w" path="res://scenes/tiles/puddle.gdshader" id="1_xcdms"]
+[ext_resource type="Shader" uid="uid://bn7l0ncg6fa5w" path="res://shaders/puddle.gdshader" id="1_xcdms"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_puodw"]
 width = 64

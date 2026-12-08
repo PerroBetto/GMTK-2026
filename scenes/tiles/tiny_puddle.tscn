@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnuo8kvfooub8"]
 
 [ext_resource type="Texture2D" uid="uid://bep6wnrqm24v8" path="res://assets/graphics/player/player2.png" id="1_eb1vt"]
-[ext_resource type="Shader" uid="uid://bn7l0ncg6fa5w" path="res://scenes/tiles/puddle.gdshader" id="1_x41q1"]
+[ext_resource type="Shader" uid="uid://bn7l0ncg6fa5w" path="res://shaders/puddle.gdshader" id="1_x41q1"]
 [ext_resource type="Texture2D" uid="uid://bes0ou83ay1gy" path="res://assets/graphics/tiles/tiny_puddle.png" id="2_eb1vt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gur51"]

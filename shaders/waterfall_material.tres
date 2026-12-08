@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cx4fecgcbc1h2"]
 
-[ext_resource type="Shader" uid="uid://cldukb43wi0o8" path="res://scenes/tiles/waterfall.gdshader" id="1_or245"]
+[ext_resource type="Shader" uid="uid://cldukb43wi0o8" path="res://shaders/waterfall.gdshader" id="1_or245"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_tvtjk"]
 frequency = 0.0175
