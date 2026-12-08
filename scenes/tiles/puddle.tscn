@@ -17,6 +17,8 @@ shader_parameter/noise = SubResource("NoiseTexture2D_puodw")
 shader_parameter/dampen = 0.0
 shader_parameter/scale_y = 2.0
 shader_parameter/zoom_y = 1.0
+shader_parameter/wave_power = 0.001
+shader_parameter/distort = 50.0
 
 [node name="puddle" type="Node2D" unique_id=1711463012]
 

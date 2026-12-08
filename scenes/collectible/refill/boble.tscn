@@ -39,6 +39,7 @@ sound_effects = Dictionary[String, AudioStream]({
 })
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1781935697]
+energy = 2.97
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_bwtua")
 texture_scale = 2.0

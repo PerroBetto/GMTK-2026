@@ -1,22 +1,25 @@
 [gd_scene format=3 uid="uid://bylx0o2tf8jrr"]
 
-[ext_resource type="Texture2D" uid="uid://dnvhm4jtlmku" path="res://assets/graphics/ui/tank_ui1.png" id="1_bwn2y"]
 [ext_resource type="Shader" uid="uid://c2lgw4dgh88rv" path="res://shaders/first_shader.gdshader" id="1_io8cl"]
-[ext_resource type="Texture2D" uid="uid://ck513fhcvcotw" path="res://assets/graphics/ui/tank_ui2.png" id="2_b38wg"]
-[ext_resource type="Texture2D" uid="uid://cuwhjdcpwf2vf" path="res://assets/graphics/ui/tank_ui3.png" id="3_io8cl"]
+[ext_resource type="Texture2D" uid="uid://dae84lqbkrfw" path="res://assets/graphics/ui/tank_ui_outline.png" id="2_io8cl"]
+[ext_resource type="Shader" uid="uid://daxti2qf0osvd" path="res://shaders/tank_ui.gdshader" id="3_couve"]
 [ext_resource type="FontFile" uid="uid://bgl7yrg6bhrtx" path="res://assets/fonts/Pixelout Personal Use Only.ttf" id="4_b38wg"]
+[ext_resource type="Texture2D" uid="uid://nhdetngo7axk" path="res://assets/graphics/ui/tank_ui_inline.png" id="4_xouhb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_io8cl"]
 shader = ExtResource("1_io8cl")
 
-[sub_resource type="AnimatedTexture" id="AnimatedTexture_gxf21"]
-frames = 3
-frame_0/texture = ExtResource("1_bwn2y")
-frame_0/duration = 0.5
-frame_1/texture = ExtResource("2_b38wg")
-frame_1/duration = 0.5
-frame_2/texture = ExtResource("3_io8cl")
-frame_2/duration = 0.5
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pp2t7"]
+shader = ExtResource("3_couve")
+shader_parameter/liquid_level = 1.0
+shader_parameter/wave_amplitude = 0.038000001805
+shader_parameter/wave_frequency = 2.018000095855
+shader_parameter/wave_speed = 2.0
+shader_parameter/gravity_angle = 0.0
+shader_parameter/gravity_direction = Vector2(0, 1)
+shader_parameter/bottom = 117.0
+shader_parameter/top = 9.0
+shader_parameter/size = 128.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_pp2t7"]
 font = ExtResource("4_b38wg")
@@ -36,7 +39,7 @@ layout_mode = 3
 anchors_preset = 0
 metadata/_edit_group_ = true
 
-[node name="tank_texture" type="TextureRect" parent="." unique_id=2052583336]
+[node name="tank_outline" type="TextureRect" parent="." unique_id=2052583336]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -45,7 +48,15 @@ offset_left = -64.0
 offset_right = 64.0
 offset_bottom = 128.0
 grow_horizontal = 2
-texture = SubResource("AnimatedTexture_gxf21")
+texture = ExtResource("2_io8cl")
+
+[node name="tanke_inline" type="TextureRect" parent="." unique_id=1123499985]
+material = SubResource("ShaderMaterial_pp2t7")
+layout_mode = 0
+offset_left = -64.0
+offset_right = 64.0
+offset_bottom = 128.0
+texture = ExtResource("4_xouhb")
 
 [node name="label_container" type="HBoxContainer" parent="." unique_id=1654919911]
 custom_minimum_size = Vector2(70, 0)

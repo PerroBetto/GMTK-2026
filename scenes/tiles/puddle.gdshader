@@ -10,22 +10,6 @@ uniform sampler2D SCREEN: hint_screen_texture;
 uniform sampler2D noise: repeat_enable;
 uniform float dampen;
 
-//float wave(float input) {
-	//return(sin(TIME * speed + input) + 1.0)/2.0;
-//}
-//
-//vec4 wave(vec4 input) {
-	//return(sin(TIME * speed) + 1.0)/2.0 * input;
-//}
-//
-//float loop(float input) {
-	//return mod(input + TIME * speed, split);
-//}
-//
-//vec2 loop(vec2 input) {
-	//return mod(input + TIME * speed, split);
-//}
-
 uniform float scale_y;
 uniform float zoom_y;
 
@@ -55,8 +39,3 @@ void fragment() {
 	
 	COLOR = reflection * text - vec4(0.0, 0.0, 0.0, 0.2);
 }
-
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}

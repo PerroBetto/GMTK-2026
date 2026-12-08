@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" uid="uid://p5bekcvr5rtd" path="res://assets/sounds/player_sounds/hit_tick.wav" id="16_8gwi2"]
 [ext_resource type="AudioStream" uid="uid://b0kqmywe6idjh" path="res://assets/sounds/collectible_sounds/refill.wav" id="18_svaw5"]
 [ext_resource type="PackedScene" uid="uid://dd4f7ot0hgria" path="res://scenes/tiles/puddle.tscn" id="22_38p44"]
+[ext_resource type="PackedScene" uid="uid://bnuo8kvfooub8" path="res://scenes/tiles/tiny_puddle.tscn" id="24_dcsj0"]
 
 [sub_resource type="Resource" id="Resource_myedd"]
 script = ExtResource("2_3f7yg")
@@ -161,6 +162,42 @@ position = Vector2(112, 360)
 
 [node name="puddle8" parent="other_sfx/Decor" unique_id=1632349432 instance=ExtResource("22_38p44")]
 position = Vector2(192, 360)
+
+[node name="tiny_puddle" parent="other_sfx/Decor" unique_id=2107420884 instance=ExtResource("24_dcsj0")]
+position = Vector2(320, 225)
+
+[node name="tiny_puddle2" parent="other_sfx/Decor" unique_id=1798711362 instance=ExtResource("24_dcsj0")]
+position = Vector2(352, 225)
+
+[node name="tiny_puddle3" parent="other_sfx/Decor" unique_id=1117683010 instance=ExtResource("24_dcsj0")]
+position = Vector2(240, 225)
+
+[node name="tiny_puddle4" parent="other_sfx/Decor" unique_id=989196547 instance=ExtResource("24_dcsj0")]
+position = Vector2(289, 289)
+
+[node name="tiny_puddle5" parent="other_sfx/Decor" unique_id=1031622881 instance=ExtResource("24_dcsj0")]
+position = Vector2(408, 289)
+
+[node name="tiny_puddle6" parent="other_sfx/Decor" unique_id=1253356728 instance=ExtResource("24_dcsj0")]
+position = Vector2(433, 289)
+
+[node name="tiny_puddle7" parent="other_sfx/Decor" unique_id=646584026 instance=ExtResource("24_dcsj0")]
+position = Vector2(145, 289)
+
+[node name="tiny_puddle8" parent="other_sfx/Decor" unique_id=108149376 instance=ExtResource("24_dcsj0")]
+position = Vector2(167, 289)
+
+[node name="tiny_puddle9" parent="other_sfx/Decor" unique_id=1931702792 instance=ExtResource("24_dcsj0")]
+position = Vector2(179, 289)
+
+[node name="tiny_puddle10" parent="other_sfx/Decor" unique_id=1320729473 instance=ExtResource("24_dcsj0")]
+position = Vector2(202, 289)
+
+[node name="tiny_puddle11" parent="other_sfx/Decor" unique_id=342698662 instance=ExtResource("24_dcsj0")]
+position = Vector2(353, 353)
+
+[node name="tiny_puddle12" parent="other_sfx/Decor" unique_id=2141485185 instance=ExtResource("24_dcsj0")]
+position = Vector2(469, 353)
 
 [node name="interface" parent="." unique_id=1256215084 instance=ExtResource("6_kmpbr")]
 metadata/_edit_lock_ = true

@@ -4,7 +4,7 @@ signal restart_game
 
 @onready var tank_time: Label = $tank_ui/label_container/time_label
 @onready var tank_decimal: Label = $tank_ui/label_container/decimal_label
-@onready var tank: TextureRect = $tank_ui/tank_texture
+@onready var tank: TextureRect = $tank_ui/tanke_inline
 @onready var swings_amount: Label = $swings/amount
 @onready var score_time_ui: Control = $score_time
 @onready var game_over_ui: Control = $gameover
@@ -19,16 +19,20 @@ var state = states.CLEAR
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	if state == states.WARN:
-		tank.modulate = Color.RED
-	else:
-		tank.modulate = Color.WHITE
+	pass;
+	# if state == states.WARN:
+	# 	tank.modulate = Color.RED
+	# else:
+	# 	tank.modulate = Color.WHITE
+
 
 func update_label(new_time: float) -> void:
 	# set whole value to tank_time
 	var whole_time: int = int(new_time)
 	tank_time.text = str(whole_time)
 	tank_decimal.text = str(new_time-whole_time).substr(1, 3)
+	tank.material.set_shader_parameter("liquid_level", new_time/25.0);
+
 
 func update_swings_amount(new_amount: int) -> void:
 	swings_amount.text = str(new_amount)
@@ -53,4 +57,3 @@ func update_can_dash(status: bool) -> void:
 
 func update_state(new_state: int) -> void:
 	state = new_state as states
-

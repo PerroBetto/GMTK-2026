@@ -1,7 +1,17 @@
 [gd_scene format=3 uid="uid://c4gh1igx6kqdp"]
 
 [ext_resource type="Texture2D" uid="uid://cw5hgmwiqcjvg" path="res://assets/graphics/tiles/mountain.png" id="1_hsten"]
+[ext_resource type="Shader" uid="uid://bhjvojeg3abu3" path="res://shaders/mountain.gdshader" id="1_xli0w"]
+[ext_resource type="Texture2D" uid="uid://22o6fvbbsv1j" path="res://assets/graphics/tiles/mountain_normal.png" id="2_xli0w"]
 [ext_resource type="Texture2D" uid="uid://24yhw3kv3sv6" path="res://assets/graphics/tiles/mountain_waterfall.png" id="3_b8gp2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8il3"]
+shader = ExtResource("1_xli0w")
+shader_parameter/normal_map = ExtResource("2_xli0w")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmy7k"]
+shader = ExtResource("1_xli0w")
+shader_parameter/normal_map = ExtResource("2_xli0w")
 
 [sub_resource type="Shader" id="Shader_o8il3"]
 code = "shader_type canvas_item;
@@ -83,9 +93,11 @@ shader_parameter/wave_power = 0.003
 shader_parameter/distort = 60.0
 
 [node name="mountain" type="Node2D" unique_id=1351691808]
+material = SubResource("ShaderMaterial_o8il3")
 
 [node name="mount" type="Sprite2D" parent="." unique_id=336544087]
 z_index = -1
+material = SubResource("ShaderMaterial_pmy7k")
 texture = ExtResource("1_hsten")
 
 [node name="waterfall_front" type="Sprite2D" parent="." unique_id=1746363784]
