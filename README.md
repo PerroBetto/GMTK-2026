@@ -1,5 +1,7 @@
 GMTK Game Jam 2026 Entry by PerroBetto!
 =======================================
+Placed Top 10% in the Jam! 
+## Itch.io Page: [https://void-bubble.itch.io/slugatory](https://void-bubble.itch.io/slugatory)
 ## Theme: CountDown
 -------
 
