@@ -9,7 +9,7 @@ The base idea of the game is a platformer roguelike (inspired by spelunky) where
 
 ## Godot Development
 -------
-This game will be developed using Godot. Music will be created by my sister in FLStudio. Sound effects by my S/O <3
+This game will be developed using Godot. Music will be created by my sister in FLStudio. Sound effects by my S/O
 
 I'm new to godot, so this game is more of a learning experience than anything.
 
