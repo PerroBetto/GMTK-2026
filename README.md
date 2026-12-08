@@ -1,5 +1,6 @@
 GMTK Game Jam 2026 Entry by PerroBetto!
 =======================================
+## All shaders can be found at https://github.com/PerroBetto/GMTK-2026/tree/main/shaders
 Placed Top 10% in the Jam! 
 ## Itch.io Page: [https://void-bubble.itch.io/slugatory](https://void-bubble.itch.io/slugatory)
 ## Theme: CountDown
