@@ -17,6 +17,8 @@ I'm new to godot, so this game is more of a learning experience than anything.
 -------
 * One world, one style, one set of enemies. Enemies are limited. Potential boss at the end to signify the climax and completion.
 
+> [!NOTE]
+> There is no boss in the build of this game, this was a wish at the time of development.
 ## Design Approach
 -------
-* Player and world exist as siblings in the node tree. All of the world is handled by a separate node, and the player handled by itself. GUI will exist as a sibling as well maybe.
+* Player and world exist as siblings in the node tree. All of the world is handled by a separate node, and the player handled by itself. GUI will exist as a sibling as well.
